@@ -1,6 +1,6 @@
 # 3. Serving, tool calling and herdr
 
-Status: **done on 2026-11-20**. The reboot test of the login service is still open.
+Status: **done on 2026-11-21**. The reboot test of the login service is still open.
 
 The target is chat and tool calling, reachable through [herdr](https://herdr.dev). herdr is a terminal multiplexer for agent CLIs, so the chain is:
 
@@ -61,7 +61,29 @@ With the patch, non-streaming and streaming tool calls both return proper `tool_
 
 A second, unpatched weakness: the model sometimes writes a call in Apertus's native format (`<|tools_prefix|>[…]`), mostly when retrying after a poor tool result. The server does not recognise that, and the call is shown as text.
 
-## 3.4 Pi
+## 3.4 Image and audio over the API
+
+With the architecture code as shipped in the model repo, every image or audio request to the server failed with HTTP 500:
+
+```
+Generation failed: There is no Stream(gpu, 3) in current thread.
+```
+
+Text requests were not affected, and `mlx_vlm.generate` on the command line worked for both.
+
+Cause: the Apertus processor returns lazy MLX arrays (for example `mx.array(ids)[None]`). The server builds them on the request thread and uses them on its GPU thread, and MLX 0.32 binds a lazy array to the stream of the thread that created it.
+
+Fix: [`patches/processing_apertus1p5.py`](../patches/processing_apertus1p5.py) adds one `mx.eval(...)` before the processor returns, so the arrays are materialised on the thread that made them.
+
+```sh
+cp patches/processing_apertus1p5.py \
+  ~/apertus/.venv/lib/python3.12/site-packages/mlx_vlm/models/apertus1p5/
+launchctl kickstart -k gui/$(id -u)/ch.apertus.mlx-server
+```
+
+Verified on 2026-11-21 over `/v1/chat/completions` (non-streaming): an `image_url` data URL (1,311 prompt tokens for a 640x480 image) and an `input_audio` WAV (263 prompt tokens for 5 seconds) both returned correct answers. Streaming requests with image or audio, and images sent from Pi, were not tested.
+
+## 3.5 Pi
 
 ```sh
 brew install pi-coding-agent      # 1.5.2
@@ -82,17 +104,17 @@ pi -p --no-session --thinking off --tools read \
 
 Result: Pi called `read` on `notiz.txt`, received the content and answered "Der Hauptort ist Bern."
 
-## 3.5 Use from herdr
+## 3.6 Use from herdr
 
 Start `pi` in any herdr pane. It opens with Apertus selected; `/model` switches models and `/thinking` toggles reasoning. The herdr integration reports Pi's state (working, waiting, done) to the herdr sidebar.
 
 A recorded session is in [07-demo](07-demo.md).
 
-## 3.6 Context size
+## 3.7 Context size
 
 The model supports 262,144 tokens. Pi is told 32,768 for now, so that it compacts early and memory stays predictable. Raise `contextWindow` in `models.json` once longer sessions have been observed.
 
-## 3.7 Checklist
+## 3.8 Checklist
 
 - [x] Server answers chat requests
 - [x] Tool calls work, with the parser patch
@@ -101,5 +123,5 @@ The model supports 262,144 tokens. Pi is told 32,768 for now, so that it compact
 - [x] launchd agent installed and running
 - [ ] launchd agent survives a reboot
 - [x] Interactive Pi session in a herdr pane ([demo](07-demo.md))
-- [ ] Multimodal request over the API
+- [x] Image and audio request over the API, with the processor patch
 - [ ] Report the non-streaming tool-call bug to mlx-vlm

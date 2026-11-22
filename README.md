@@ -2,7 +2,7 @@
 
 Setup notes for running the quantized [Apertus 1.5](https://huggingface.co/swiss-ai/Apertus-v1.5-8B) model (ETH Zurich / EPFL / CSCS, Apache 2.0) locally on a Mac mini.
 
-> **Status (2026-11-20):** Apertus 1.5 8B at 8-bit runs on this machine, is served on `http://127.0.0.1:8080/v1`, and is usable for chat and tool calling from Pi inside herdr. Image and audio input, the benchmarks and the 70B model are still open.
+> **Status (2026-11-21):** Apertus 1.5 8B at 8-bit runs on this machine, is served on `http://127.0.0.1:8080/v1`, and is usable for chat and tool calling from Pi inside herdr. Image and audio input work on the command line and over the API. The benchmarks and the 70B model are still open.
 
 ## Machine
 
@@ -28,7 +28,7 @@ Details and alternatives: [docs/01-model-selection.md](docs/01-model-selection.m
 | 1 | Pick model, quantization and runtime | [01-model-selection](docs/01-model-selection.md) | decided |
 | 2 | Install MLX runtime, download 8B 8-bit, first text prompt | [02-setup-mlx](docs/02-setup-mlx.md) | done |
 | 3 | Thinking mode on/off | [02-setup-mlx](docs/02-setup-mlx.md) | done |
-| 3b | Image and audio input | [02-setup-mlx](docs/02-setup-mlx.md) | open |
+| 3b | Image and audio input | [02-setup-mlx](docs/02-setup-mlx.md) | done, synthetic inputs only |
 | 4 | Serve an API, start at login, tool calling, Pi in herdr | [03-serving-and-herdr](docs/03-serving-and-herdr.md) | done, reboot test open |
 | 4b | Demo video: chat and web search tool call in Pi | [07-demo](docs/07-demo.md) | done |
 | 5 | Measure tokens/s and memory, record results | [04-benchmarks](docs/04-benchmarks.md) | first numbers only |
@@ -39,7 +39,9 @@ Details and alternatives: [docs/01-model-selection.md](docs/01-model-selection.m
 
 - mlx-vlm 0.8.0 loses a closing brace in tool-call JSON, which breaks tool calls. A local parser patch works around it; the root cause is not found. Details in [03-serving-and-herdr](docs/03-serving-and-herdr.md#33-tool-calling).
 - The `web_search` tool searches Wikipedia only unless a Brave Search API key is set.
-- The `apertus1p5` architecture code and the parser patch have to be copied into mlx-vlm again after every mlx-vlm upgrade.
+- Image and audio requests to the server fail with a threading error unless the processor patch is applied. Details in [03-serving-and-herdr](docs/03-serving-and-herdr.md#34-image-and-audio-over-the-api).
+- The `apertus1p5` architecture code and both patches have to be copied into mlx-vlm again after every mlx-vlm upgrade. [`apply-patches.sh`](apply-patches.sh) does all three copies and restarts the server.
+- Neither bug is reported upstream yet. A draft report for the image and audio bug is in [upstream/hf-processor-thread-report.md](upstream/hf-processor-thread-report.md).
 
 ## Open questions
 

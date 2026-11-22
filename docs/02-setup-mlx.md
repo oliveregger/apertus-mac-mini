@@ -1,6 +1,6 @@
 # 2. Setup with MLX
 
-Status: **done on 2026-11-20**. Text and thinking mode are verified. Image and audio input are not tested yet.
+Status: **done on 2026-11-21**. Text, thinking mode, image input and audio input are verified.
 
 ## Installed versions
 
@@ -11,6 +11,8 @@ Status: **done on 2026-11-20**. Text and thinking mode are verified. Image and a
 | mlx-vlm | 0.8.0 | 0.7.1 |
 | transformers | 5.23.0 | |
 | huggingface-hub | 2.4.0 | |
+| torch | 2.15.0 | |
+| torchvision | 0.29.2 | |
 
 Model: `m1rkocasu/Apertus-v1.5-8B-MLX-8bit`, snapshot `1050141cd58ca49ec3ce43db2a9c700720c866f3`, 9.4 GB on disk.
 
@@ -25,6 +27,12 @@ uv pip install --python .venv/bin/python mlx-vlm mlx-lm "huggingface_hub[cli]"
 ```
 
 mlx-vlm no longer pulls in mlx-lm, so both must be named.
+
+For image input the architecture code also needs torch and torchvision (added on 2026-11-21):
+
+```sh
+uv pip install --python .venv/bin/python torch torchvision
+```
 
 ## 2.2 Download
 
@@ -69,13 +77,30 @@ Controlled per request with `"chat_template_kwargs": {"enable_thinking": true|fa
 
 In the plain tool-call test without that parameter, no reasoning was produced, so do not rely on the model card's claim that thinking is on by default. Set it explicitly.
 
-## 2.6 Checklist
+## 2.6 Image and audio input
+
+Tested on 2026-11-21 with a generated test image (red square, blue circle, green triangle on white) and a 16 kHz WAV clip of two German sentences made with the macOS `say` command.
+
+```sh
+.venv/bin/mlx_vlm.generate --model m1rkocasu/Apertus-v1.5-8B-MLX-8bit \
+  --image shapes.png --prompt "Describe this image: which shapes and colours do you see?"
+.venv/bin/mlx_vlm.generate --model m1rkocasu/Apertus-v1.5-8B-MLX-8bit \
+  --audio de.wav --prompt "Transkribiere die Aufnahme wörtlich."
+```
+
+Results: the image description named all three shapes, their colours and positions correctly. The transcription was word for word correct.
+
+Only these two synthetic inputs were tried. Photos, scanned documents, noisy or long recordings and other languages are not tested.
+
+Over the API, image and audio need a second local patch, see [03-serving-and-herdr](03-serving-and-herdr.md#34-image-and-audio-over-the-api).
+
+## 2.7 Checklist
 
 - [x] Versions recorded
 - [x] Architecture code reviewed and installed
 - [x] Text prompt answers in German
 - [ ] Text prompts in French, Italian, Romansh, English
-- [ ] Image prompt (needs `torch` and `torchvision` in the environment)
-- [ ] Audio prompt
+- [x] Image prompt (synthetic test image)
+- [x] Audio prompt (synthetic German speech)
 - [x] Thinking mode toggles
 - [x] Peak memory noted: 10.4 GB
