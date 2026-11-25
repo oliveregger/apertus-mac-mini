@@ -1,0 +1,47 @@
+{
+  "deep-1": {
+    "valid_xml": false,
+    "rendered": true,
+    "error": ""
+  },
+  "deep-2": {
+    "valid_xml": false,
+    "rendered": true,
+    "error": ""
+  },
+  "deep-3": {
+    "valid_xml": false,
+    "rendered": true,
+    "error": ""
+  },
+  "off-1": {
+    "valid_xml": true,
+    "rendered": true,
+    "error": ""
+  },
+  "off-2": {
+    "valid_xml": false,
+    "rendered": true,
+    "error": ""
+  },
+  "off-3": {
+    "valid_xml": true,
+    "rendered": true,
+    "error": ""
+  },
+  "on-1": {
+    "valid_xml": true,
+    "rendered": true,
+    "error": ""
+  },
+  "on-2": {
+    "valid_xml": false,
+    "rendered": true,
+    "error": ""
+  },
+  "on-3": {
+    "valid_xml": false,
+    "rendered": true,
+    "error": ""
+  }
+}

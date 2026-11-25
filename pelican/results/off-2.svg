@@ -1,0 +1,14 @@
+<svg width="500" height="500" viewBox="0 0 500 500">
+  <!-- Bicycle -->
+  <rect x="100" y="300" width="200" height="100" fill="#333">Frame</rect>
+  <circle cx="150" cy="350" r="50" fill="#333">Front Wheel</circle>
+  <circle cx="250" cy="350" r="50" fill="#333">Back Wheel</circle>
+  <rect x="150" y="250" width="50" height="50" fill="#333">Handlebars</rect>
+  <rect x="200" y="280" width="50" height="50" fill="#333">Seat</rect>
+
+  <!-- Pelican -->
+  <rect x="220" y="250" width="80" height="70" fill="#FFAA33">Body</rect>
+  <circle cx="290" cy="220" r="15" fill="#FF3300">Head</circle>
+  <path d="M 300 220 C 310 200, 320 200, 330 220 L 350 220 C 360 240, 370 240, 380 220 Z" fill="#FFAA33">Wing</path>
+  <line x="300" y="280" x="340" y="280" stroke="#333" stroke-width="5">Legs</line>
+</svg>

@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 800 600"
+     width="800" height="600" version="1.1">
+
+  <!-- Color gradients (optional) -->
+  <defs>
+    <linearGradient id="pelicanBodyGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stopColor="#f0f0f0"/>
+      <stop offset="100%" stopColor="#e8e8e8"/>
+    </linearGradient>
+
+    <linearGradient id="beakGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stopColor="#ff7f00"/>
+      <stop offset="100%" stopColor="#ff7f00"/>
+    </linearGradient>
+
+    <linearGradient id="wingGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stopColor="#4a90e2"/>
+      <stop offset="100%" stopColor="#3399cc"/>
+    </linearGradient>
+
+    <linearGradient id="legGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stopColor="#333333"/>
+      <stop offset="100%" stopColor="#333333"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Bicycle -->
+  <circle cx="0" cy="0" r="80" fill="#ffffff"/> <!-- front wheel -->
+  <circle cx="600" cy="0" r="80" fill="#ffffff"/> <!-- rear wheel -->
+  <line x1="0" y1="0" x2="600" y2="0" stroke="#333333" stroke-width="5"/> <!-- frame -->
+
+  <rect x="300" y="100" width="50" height="20" fill="#808080"/> <!-- seat -->
+  <line x1="275" y="120" x2="250" y="120" stroke="#333333" stroke-width="4"/> <!-- left handlebar -->
+  <line x1="325" y="120" x2="350" y="120" stroke="#333333" stroke-width="4"/> <!-- right handlebar -->
+
+  <circle cx="50" cy="0" r="10" fill="#333333"/> <!-- left pedal -->
+  <circle cx="550" cy="0" r="10" fill="#333333"/> <!-- right pedal -->
+
+  <!-- Pelican -->
+  <rect x="220" y="200" width="120" height="100" fill="#f0f0f0"/> <!-- body -->
+  <circle cx="320" cy="250" r="30" fill="#f0f0f0"/> <!-- head -->
+  <polygon points="320,250 325,230 330,250" fill="#ff7f00"/> <!-- beak -->
+  <path d="M270,120 C270,110,260,100,250,100 C240,100,230,110,230,120 Z" fill="#4a90e2"/> <!-- left wing -->
+  <path d="M370,120 C370,110,360,100,350,100 C340,100,330,110,330,120 Z" fill="#4a90e2"/> <!-- right wing -->
+
+  <!-- Legs (feet on pedals) -->
+  <path d="M320,200 L50,200 L50,0" stroke="#333333" stroke-width="4"/> <!-- left leg -->
+  <path d="M320,200 L550,200 L550,0" stroke="#333333" stroke-width="4"/> <!-- right leg -->
+
+  <!-- Tail -->
+  <path d="M370,190 C370,180,360,170,350,170 C340,170,330,180,330,190 Z" fill="#333333"/>
+
+</svg>

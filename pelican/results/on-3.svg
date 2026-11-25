@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 400 300"
+     width="400" height="300">
+
+<g transform="translate(50,50)" fill="#e0f7fa">
+
+  <!-- Pelican body -->
+  <ellipse cx="150" cy="160" rx="30" ry="40" fill="#b0e0e6"
+           stroke="#000" stroke-width="2"/>
+
+  <!-- Wings -->
+  <path d="M120 130 C140 145 150 160 180 130" fill="#b0e0e6"
+        stroke="#000" stroke-width="2"/>
+  <path d="M180 130 C160 145 150 160 120 130" fill="#b0e0e6"
+        stroke="#000" stroke-width="2"/>
+
+  <!-- Head -->
+  <circle cx="140" cy="120" r="25" fill="#b0e0e6"
+          stroke="#000" stroke-width="2"/>
+
+  <!-- Beak -->
+  <path d="M150 180 L210 260" fill="#ffcc00"
+        stroke="#000" stroke-width="2"/>
+
+  <!-- Eyes -->
+  <circle cx="135" cy="115" r="5" fill="#000"/>
+  <circle cx="165" cy="115" r="5" fill="#000"/>
+
+  <!-- Bicycle -->
+  <rect x="200" y="280" width="80" height="60" fill="#2e8b5a"
+        stroke="#000" stroke-width="2"/>
+  <rect x="220" y="250" width="40" height="20" fill="#2e8b5a"
+        stroke="#000" stroke-width="2"/>
+
+  <circle cx="200" cy="300" r="15" fill="#2e8b5a"
+          stroke="#000" stroke-width="2"/>
+  <circle cx="240" cy="300" r="15" fill="#2e8b5a"
+          stroke="#000" stroke-width="2"/>
+
+  <line x="200" y="240" x2="220" y="220" stroke="#000"
+        stroke-width="3"/>
+  <line x="220" y="240" x2="240" y="220" stroke="#000"
+        stroke-width="3"/>
+
+  <!-- Pedals -->
+  <rect x="210" y="280" width="10" height="20"
+        fill="#2e8b5a" stroke="#000" stroke-width="2"/>
+  <rect x="230" y="280" width="10" height="20"
+        fill="#2e8b5a" stroke="#000" stroke-width="2"/>
+
+  <!-- Legs (optional but nicer) -->
+  <line x="210" y="290" x2="220" y="300" stroke="#000"
+        stroke-width="2"/>
+  <line x="230" y="290" x2="240" y="300" stroke="#000"
+        stroke-width="2"/>
+
+</g>
+
+</svg>

@@ -1,0 +1,46 @@
+<svg width="400" height="300">
+  <!-- Pelican Body -->
+  <circle cx="200" cy="180" r="30"/>
+
+  <!-- Pelican Head -->
+  <circle cx="180" cy="120" r="15"/>
+
+  <!-- Pelican Beak -->
+  <path d="M 120 120 L 180 180"/>
+
+  <!-- Pelican Left Wing -->
+  <path d="M 100 150 C 120 170 140 190 100 190 Z"/>
+
+  <!-- Pelican Right Wing -->
+  <path d="M 220 150 C 200 170 220 190 240 190 Z"/>
+
+  <!-- Pelican Left Leg -->
+  <path d="M 180 180 L 160 230"/>
+
+  <!-- Pelican Right Leg -->
+  <path d="M 220 180 L 200 230"/>
+
+  <!-- Pelican Left Pedal -->
+  <rect x="160" y="230" width="10" height="10"/>
+
+  <!-- Pelican Right Pedal -->
+  <rect x="200" y="230" width="10" height="10"/>
+
+  <!-- Bicycle Seat -->
+  <rect x="200" y="190" width="20" height="10"/>
+
+  <!-- Bicycle Frame -->
+  <rect x="150" y="130" width="100" height="120"/>
+
+  <!-- Front Wheel -->
+  <circle cx="200" cy="200" r="25"/>
+
+  <!-- Back Wheel -->
+  <circle cx="200" cy="180" r="25"/>
+
+  <!-- Left Handlebar -->
+  <line x="220" y="130" x2="260" y2="150"/>
+
+  <!-- Right Handlebar -->
+  <line x="220" y="130" x2="200" y2="150"/>
+</svg>

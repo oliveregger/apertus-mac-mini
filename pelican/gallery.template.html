@@ -1,0 +1,82 @@
+<title>Apertus Pelican Test</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,750&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one reading column for the findings, then a three-up gallery per thinking level */
+:root {
+  --bg: #f3f6f8; --surface: #ffffff; --fg: #17222b; --muted: #5a6b78; --line: #d6dfe6;
+  --accent: #e0791f; --ok: #237a4b; --ok-bg: #e2f3e9; --bad: #a8411c; --bad-bg: #fbe8de;
+  --display: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+  --body: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #11181e; --surface: #1a232b; --fg: #e6edf2; --muted: #95a6b3; --line: #2b3842;
+  --accent: #f29a4a; --ok: #7fd3a2; --ok-bg: #173327; --bad: #f2a07c; --bad-bg: #3a2119; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #11181e; --surface: #1a232b; --fg: #e6edf2; --muted: #95a6b3; --line: #2b3842;
+  --accent: #f29a4a; --ok: #7fd3a2; --ok-bg: #173327; --bad: #f2a07c; --bad-bg: #3a2119; color-scheme: dark }
+body { background: var(--bg); color: var(--fg); font: 15px/1.6 var(--body);
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 2.5rem 4rem; }
+main { max-width: 1120px; margin: 0 auto; display: grid; gap: 3rem; }
+header, .notes { max-width: 68ch; display: grid; gap: .9rem; }
+h1, h2 { font-family: var(--display); line-height: 1.1; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(2rem, 5vw, 3rem); font-weight: 750; letter-spacing: -.02em; }
+h2 { font-size: 1.5rem; font-weight: 600; }
+p { margin: 0; }
+.eyebrow { font: 500 .75rem var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+.prompt { font: 500 1.05rem var(--mono); background: var(--surface); border-left: 3px solid var(--accent); padding: .8rem 1rem; }
+.muted, .lead { color: var(--muted); }
+code { font-family: var(--mono); font-size: .88em; }
+.tablewrap { overflow-x: auto; }
+table { border-collapse: collapse; font-variant-numeric: tabular-nums; min-width: 520px; }
+th, td { text-align: left; padding: .45rem 1.2rem .45rem 0; border-bottom: 1px solid var(--line); }
+th { font-weight: 600; font-size: .8rem; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+td.num { text-align: right; }
+ul { margin: 0; padding-left: 1.2rem; display: grid; gap: .4rem; }
+section { display: grid; gap: 1rem; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.25rem; }
+.card { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; display: grid; min-width: 0; }
+.canvas { background: #ffffff; border-bottom: 1px solid var(--line); }
+.canvas img { display: block; width: 100%; height: auto; }
+figcaption { padding: .8rem 1rem 1rem; display: grid; gap: .35rem; min-width: 0; }
+.row { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; justify-content: space-between; }
+.row strong { font-family: var(--mono); font-weight: 500; }
+.stats { font: .8rem var(--mono); color: var(--muted); font-variant-numeric: tabular-nums; }
+.pill { font-size: .72rem; font-weight: 600; padding: .1rem .55rem; border-radius: 999px; }
+.pill.ok { color: var(--ok); background: var(--ok-bg); }
+.pill.bad { color: var(--bad); background: var(--bad-bg); }
+summary { cursor: pointer; font-size: .85rem; color: var(--muted); }
+summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+pre { font: .72rem/1.45 var(--mono); max-height: 320px; overflow: auto; background: var(--bg); padding: .7rem; margin: .5rem 0 0; }
+</style>
+
+<main>
+  <header>
+    <div class="eyebrow">Apertus 1.5 8B · 8-bit MLX · Mac mini M5 Pro · 2026-11-25</div>
+    <h1>Pelican on a bicycle</h1>
+    <p>Simon Willison's informal benchmark: ask a text model for an SVG it has to draw from imagination. Nine runs against the local server, three per thinking level, each with its own seed at temperature 0.8 and top_p 0.9.</p>
+    <p class="prompt">Generate an SVG of a pelican riding a bicycle</p>
+  </header>
+
+  <div class="notes">
+    <h2>What happened</h2>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Level</th><th class="num">Avg time</th><th class="num">Avg tokens</th><th class="num">Valid SVG</th></tr></thead>
+      <tbody>
+        <tr><td>Thinking off</td><td class="num">24 s</td><td class="num">780</td><td class="num">2 of 3</td></tr>
+        <tr><td>Thinking on</td><td class="num">116 s</td><td class="num">3,677</td><td class="num">1 of 3</td></tr>
+        <tr><td>Thinking on, asked to plan</td><td class="num">163 s</td><td class="num">5,069</td><td class="num">0 of 3</td></tr>
+      </tbody>
+    </table></div>
+    <ul>
+      <li>No run produced a recognisable pelican riding a bicycle. The best bird is <code>on-3</code>; the best bike shapes are <code>on-2</code>, <code>deep-1</code> and <code>deep-3</code>, but none clearly has a pelican sitting on it.</li>
+      <li>Thinking costs 4 to 7 times the time and tokens but does not improve the picture. The reasoning plans parts and coordinates sensibly and then the SVG ignores most of the plan.</li>
+      <li>Validity gets worse with more thinking. The recurring mistake is <code>&lt;line x="…" y="…" x="…" y="…"&gt;</code> instead of <code>x1 y1 x2 y2</code>, which is invalid XML. One run also left a quote unclosed. These were repaired the way a browser would (first attribute wins) so they could be rendered.</li>
+      <li>Several drawings are mostly black because lines and shapes have no fill or stroke colour, and in <code>deep-3</code> the pelican is white on the white background.</li>
+      <li>Speed stayed at 31 to 33 tokens per second throughout.</li>
+    </ul>
+    <p class="muted">Found along the way: mlx-vlm 0.8.0 samples from a fixed default seed, so identical requests return identical answers even at temperature 0.8. These runs pass an explicit <code>seed</code>.</p>
+  </div>
+<!--SECTIONS-->
+</main>
