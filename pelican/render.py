@@ -1,7 +1,8 @@
 """Render results/*.svg to PNG. Invalid XML (e.g. repeated attributes) is repaired the way an HTML
 parser would (first attribute wins) so the picture matches what a browser shows inline."""
 import pathlib, re, subprocess, json, xml.dom.minidom as md
-R = pathlib.Path(__file__).parent / "results"
+import sys
+R = pathlib.Path(__file__).parent / (sys.argv[1] if len(sys.argv) > 1 else "results")
 def dedupe(tag):
     seen, out = set(), []
     for m in re.finditer(r'\s+([\w:-]+)\s*=\s*("[^"]*"|\'[^\']*\')', tag.group(2)):
@@ -15,7 +16,7 @@ for svg in sorted(R.glob("*.svg")):
     fixed = src
     if not valid:
         # an attribute value missing its closing quote, e.g. r="5/>
-        fixed = re.sub(r'="([^"<>\s]*?)(/?>)', r'="\1"\2', fixed)
+        fixed = re.sub(r'="([^"<>\s]*?)\s*(/?>)', r'="\1"\2', fixed)
     if "xmlns=" not in fixed.split(">", 1)[0]:
         fixed = fixed.replace("<svg", '<svg xmlns="http://www.w3.org/2000/svg"', 1)
     fixed = fixed if valid else re.sub(r"<(\w[\w:-]*)((?:\s+[\w:-]+\s*=\s*(?:\"[^\"]*\"|'[^']*'))*)\s*(/?)>", dedupe, fixed)

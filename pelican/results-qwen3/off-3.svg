@@ -1,0 +1,27 @@
+<svg width="300" height="200" viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background -->
+  <rect width="100%" height="100%" fill="#e0f7fa" />
+
+  <!-- Bicycle -->
+  <circle cx="100" cy="150" r="10" fill="#888" /> <!-- Front wheel -->
+  <circle cx="150" cy="150" r="10" fill="#888" /> <!-- Back wheel -->
+  <line x1="100" y1="150" x2="150" y2="150" stroke="#888" stroke-width="4" />
+  <rect x="130" y="130" width="20" height="20" fill="#888" /> <!-- Bike frame -->
+  <rect x="140" y="130" width="10" height="20" fill="#888" /> <!-- Handlebars -->
+  <line x1="140" y1="130" x2="140" y2="110" stroke="#888" stroke-width="2" /> <!-- Stem -->
+  <line x1="140" y1="110" x2="150" y2="110" stroke="#888" stroke-width="2" /> <!-- Seat tube -->
+
+  <!-- Pelican -->
+  <circle cx="150" cy="110" r="20" fill="#ff6f61" /> <!-- Head -->
+  <circle cx="150" cy="140" r="25" fill="#ff6f61" /> <!-- Body -->
+  <circle cx="140" cy="140" r="10" fill="#ff6f61" /> <!-- Wing -->
+  <circle cx="160" cy="140" r="10" fill="#ff6f61" /> <!-- Wing -->
+  <line x1="150" y1="110" x2="150" y2="140" stroke="#ff6f61" stroke-width="2" /> <!-- Neck -->
+  <line x1="150" y1="110" x2="140" y2="120" stroke="#ff6f61" stroke-width="2" /> <!-- Beak -->
+  <line x1="150" y1="110" x2="160" y2="120" stroke="#ff6f61" stroke-width="2" /> <!-- Beak -->
+  <line x1="140" y1="140" x2="130" y2="150" stroke="#ff6f61" stroke-width="2" /> <!-- Wing -->
+  <line x1="160" y1="140" x2="170" y2="150" stroke="#ff6f61" stroke-width="2" /> <!-- Wing -->
+
+  <!-- Pelican Sitting on Bike -->
+  <line x1="150" y1="140" x2="150" y2="150" stroke="#ff6f61" stroke-width="2" /> <!-- Sitting on seat -->
+</svg>

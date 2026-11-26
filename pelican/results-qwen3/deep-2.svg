@@ -1,0 +1,28 @@
+<svg viewBox="0 0 200 300" xmlns="http://www.w3.org/2000/svg">
+  <!-- Bicycle Frame -->
+  <rect x="100" y="200" width="50" height="50" fill="gray"/>
+  <!-- Wheels -->
+  <circle cx="100" cy="250" r="10" fill="black"/>
+  <circle cx="150" cy="250" r="10" fill="black"/>
+  <!-- Handlebars -->
+  <line x1="100" y1="180" x2="120" y2="180" stroke="black" stroke-width="4"/>
+  <!-- Pedals -->
+  <circle cx="120" cy="250" r="5" fill="black"/>
+  <circle cx="130" cy="250" r="5" fill="black"/>
+  
+  <!-- Pelican Head -->
+  <circle cx="110" cy="170" r="10" fill="orange"/>
+  <!-- Pelican Beak -->
+  <polygon points="110,170 105,180 115,180" fill="orange"/>
+  <!-- Pelican Eyes -->
+  <circle cx="108" cy="165" r="3" fill="white"/>
+  <circle cx="112" cy="165" r="3" fill="white"/>
+  <!-- Pelican Body -->
+  <rect x="100" y="190" width="20" height="20" fill="orange"/>
+  <!-- Pelican Wings -->
+  <polygon points="100,180 95,160 95,180" fill="orange"/>
+  <polygon points="120,180 125,160 125,180" fill="orange"/>
+  <!-- Pelican Legs -->
+  <line x1="110" y1="210" x2="120" y2="250" stroke="orange" stroke-width="4"/>
+  <line x1="110" y1="210" x2="130" y2="250" stroke="orange" stroke-width="4"/>
+</svg>

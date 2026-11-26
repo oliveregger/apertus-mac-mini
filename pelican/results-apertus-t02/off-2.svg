@@ -1,0 +1,31 @@
+<svg width="400" height="300" viewBox="0 0 400 300">
+  <!-- Pelican -->
+  <g id="pelican">
+    <!-- Head and Beak -->
+    <circle cx="100" cy="100" r="30" fill="white" />
+    <path d="M100 100 L130 120 L100 140 Z" fill="white" />
+    <!-- Body -->
+    <ellipse cx="120" cy="150" rx="40" ry="30" fill="white" />
+    <!-- Wings -->
+    <path d="M140 120 Q160 140 180 120 Z" fill="white" />
+    <path d="M100 140 Q80 160 60 140 Z" fill="white" />
+    <!-- Legs and Feet -->
+    <line x="90" y="200" x="110" y="200" stroke="black" stroke-width="2" />
+    <line x="90" y="220" x="110" y="220" stroke="black" stroke-width="2" />
+  </g>
+
+  <!-- Bicycle -->
+  <g id="bicycle">
+    <!-- Frame -->
+    <line x="150" y="200" x="250" y="200" stroke="black" stroke-width="2" />
+    <!-- Wheels -->
+    <circle cx="130" cy="220" r="20" fill="black" />
+    <circle cx="270" cy="220" r="20" fill="black" />
+    <!-- Handlebars -->
+    <line x="150" y="180" x="170" y="180" stroke="black" stroke-width="2" />
+    <line x="230" y="180" x="250" y="180" stroke="black" stroke-width="2" />
+    <!-- Pedals -->
+    <circle cx="160" cy="230" r="5" fill="black" />
+    <circle cx="240" cy="230" r="5" fill="black" />
+  </g>
+</svg>

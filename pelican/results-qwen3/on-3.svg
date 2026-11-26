@@ -1,0 +1,28 @@
+<svg width="300" height="300" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg">
+  <!-- Bicycle Frame -->
+  <polygon points="150,200 120,250 180,250" fill="#4B4B4B" /> <!-- Triangle frame -->
+  <rect x="130" y="250" width="40" height="10" fill="#4B4B4B" /> <!-- Seat -->
+  <rect x="140" y="220" width="20" height="30" fill="#4B4B4B" /> <!-- Handlebars -->
+  <circle cx="120" cy="270" r="15" fill="#4B4B4B" /> <!-- Front wheel -->
+  <circle cx="180" cy="270" r="15" fill="#4B4B4B" /> <!-- Back wheel -->
+  <circle cx="120" cy="270" r="5" fill="black" /> <!-- Front wheel hub -->
+  <circle cx="180" cy="270" r="5" fill="black" /> <!-- Back wheel hub -->
+
+  <!-- Pelican Body -->
+  <ellipse cx="150" cy="180" rx="30" ry="40" fill="#8B4513" /> <!-- Body -->
+  <circle cx="150" cy="160" r="15" fill="#8B4513" /> <!-- Head -->
+  <polygon points="150,160 165,145 135,145" fill="#8B4513" /> <!-- Beak -->
+  <circle cx="140" cy="190" r="5" fill="black" /> <!-- Left eye -->
+  <circle cx="160" cy="190" r="5" fill="black" /> <!-- Right eye -->
+
+  <!-- Pelican Legs -->
+  <line x1="140" y1="220" x2="140" y2="250" stroke="#8B4513" stroke-width="4" /> <!-- Left leg -->
+  <line x1="160" y1="220" x2="160" y2="250" stroke="#8B4513" stroke-width="4" /> <!-- Right leg -->
+
+  <!-- Bicycle Pedals -->
+  <circle cx="120" cy="250" r="8" fill="#4B4B4B" /> <!-- Front pedal -->
+  <circle cx="180" cy="250" r="8" fill="#4B4B4B" /> <!-- Back pedal -->
+
+  <!-- Pelican Tail -->
+  <polygon points="150,220 130,230 130,250" fill="#8B4513" /> <!-- Tail shape -->
+</svg>

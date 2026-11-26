@@ -1,0 +1,24 @@
+<svg width="500" height="300" viewBox="0 0 500 300" xmlns="http://www.w3.org/2000/svg">
+  <!-- Bicycle Frame -->
+  <line x1="150" y1="200" x2="350" y2="200" stroke="black" stroke-width="4" />
+  <line x1="150" y1="200" x2="150" y2="250" stroke="black" stroke-width="4" />
+  <line x1="350" y1="200" x2="350" y2="250" stroke="black" stroke-width="4" />
+  <rect x="140" y="240" width="30" height="10" fill="black" /> <!-- Seat -->
+  <circle cx="140" cy="255" r="10" fill="black" /> <!-- Front Wheel -->
+  <circle cx="350" cy="255" r="10" fill="black" /> <!-- Back Wheel -->
+
+  <!-- Handlebars -->
+  <rect x="130" y="180" width="20" height="20" fill="black" />
+
+  <!-- Pelican -->
+  <!-- Body -->
+  <ellipse cx="250" cy="150" rx="30" ry="20" fill="#d3d3d3" />
+  <!-- Beak -->
+  <polygon points="250,150 270,130 230,130" fill="#8b4513" />
+  <!-- Wings -->
+  <polygon points="250,150 280,170 280,130" fill="#a0522d" />
+  <polygon points="250,150 170,170 170,130" fill="#a0522d" />
+  <!-- Legs -->
+  <line x1="250" y1="150" x2="250" y2="170" stroke="black" stroke-width="2" />
+  <line x1="250" y1="150" x2="250" y2="190" stroke="black" stroke-width="2" />
+</svg>

@@ -1,0 +1,22 @@
+{
+  "deep-1": {
+    "valid_xml": false,
+    "rendered": true,
+    "error": ""
+  },
+  "off-2": {
+    "valid_xml": false,
+    "rendered": true,
+    "error": ""
+  },
+  "on-1": {
+    "valid_xml": false,
+    "rendered": true,
+    "error": ""
+  },
+  "on-2": {
+    "valid_xml": false,
+    "rendered": true,
+    "error": ""
+  }
+}

@@ -19,17 +19,18 @@
 body { background: var(--bg); color: var(--fg); font: 15px/1.6 var(--body);
   padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 2.5rem 4rem; }
 main { max-width: 1120px; margin: 0 auto; display: grid; gap: 3rem; }
-header, .notes { max-width: 68ch; display: grid; gap: .9rem; }
+header, .notes { max-width: 80ch; display: grid; gap: .9rem; }
 h1, h2 { font-family: var(--display); line-height: 1.1; text-wrap: balance; margin: 0; }
 h1 { font-size: clamp(2rem, 5vw, 3rem); font-weight: 750; letter-spacing: -.02em; }
 h2 { font-size: 1.5rem; font-weight: 600; }
+h3 { font: 600 1rem var(--body); margin: .5rem 0 0; color: var(--muted); }
 p { margin: 0; }
 .eyebrow { font: 500 .75rem var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
 .prompt { font: 500 1.05rem var(--mono); background: var(--surface); border-left: 3px solid var(--accent); padding: .8rem 1rem; }
 .muted, .lead { color: var(--muted); }
 code { font-family: var(--mono); font-size: .88em; }
 .tablewrap { overflow-x: auto; }
-table { border-collapse: collapse; font-variant-numeric: tabular-nums; min-width: 520px; }
+table { border-collapse: collapse; font-variant-numeric: tabular-nums; min-width: 640px; }
 th, td { text-align: left; padding: .45rem 1.2rem .45rem 0; border-bottom: 1px solid var(--line); }
 th { font-weight: 600; font-size: .8rem; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
 td.num { text-align: right; }
@@ -39,6 +40,7 @@ section { display: grid; gap: 1rem; }
 .card { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; display: grid; min-width: 0; }
 .canvas { background: #ffffff; border-bottom: 1px solid var(--line); }
 .canvas img { display: block; width: 100%; height: auto; }
+.empty { aspect-ratio: 4 / 3; display: grid; place-items: center; color: var(--bad); font-size: .85rem; }
 figcaption { padding: .8rem 1rem 1rem; display: grid; gap: .35rem; min-width: 0; }
 .row { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; justify-content: space-between; }
 .row strong { font-family: var(--mono); font-weight: 500; }
@@ -53,28 +55,22 @@ pre { font: .72rem/1.45 var(--mono); max-height: 320px; overflow: auto; backgrou
 
 <main>
   <header>
-    <div class="eyebrow">Apertus 1.5 8B · 8-bit MLX · Mac mini M5 Pro · 2026-11-25</div>
+    <div class="eyebrow">Apertus 1.5 8B · 8-bit MLX vs Qwen3 8B · Mac mini M5 Pro · 2026-11-25</div>
     <h1>Pelican on a bicycle</h1>
-    <p>Simon Willison's informal benchmark: ask a text model for an SVG it has to draw from imagination. Nine runs against the local server, three per thinking level, each with its own seed at temperature 0.8 and top_p 0.9.</p>
+    <p>Simon Willison's informal benchmark: ask a text model for an SVG it has to draw from imagination. Three experiments of nine runs each on the same Mac mini: Apertus at temperature 0.8, Apertus at temperature 0.2, and Qwen3 8B as a same-size comparison. Each experiment has three runs per thinking level, with seeds 1001 to 1003.</p>
     <p class="prompt">Generate an SVG of a pelican riding a bicycle</p>
   </header>
 
   <div class="notes">
     <h2>What happened</h2>
-    <div class="tablewrap"><table>
-      <thead><tr><th>Level</th><th class="num">Avg time</th><th class="num">Avg tokens</th><th class="num">Valid SVG</th></tr></thead>
-      <tbody>
-        <tr><td>Thinking off</td><td class="num">24 s</td><td class="num">780</td><td class="num">2 of 3</td></tr>
-        <tr><td>Thinking on</td><td class="num">116 s</td><td class="num">3,677</td><td class="num">1 of 3</td></tr>
-        <tr><td>Thinking on, asked to plan</td><td class="num">163 s</td><td class="num">5,069</td><td class="num">0 of 3</td></tr>
-      </tbody>
-    </table></div>
+    <!--TABLE-->
     <ul>
-      <li>No run produced a recognisable pelican riding a bicycle. The best bird is <code>on-3</code>; the best bike shapes are <code>on-2</code>, <code>deep-1</code> and <code>deep-3</code>, but none clearly has a pelican sitting on it.</li>
-      <li>Thinking costs 4 to 7 times the time and tokens but does not improve the picture. The reasoning plans parts and coordinates sensibly and then the SVG ignores most of the plan.</li>
-      <li>Validity gets worse with more thinking. The recurring mistake is <code>&lt;line x="…" y="…" x="…" y="…"&gt;</code> instead of <code>x1 y1 x2 y2</code>, which is invalid XML. One run also left a quote unclosed. These were repaired the way a browser would (first attribute wins) so they could be rendered.</li>
-      <li>Several drawings are mostly black because lines and shapes have no fill or stroke colour, and in <code>deep-3</code> the pelican is white on the white background.</li>
-      <li>Speed stayed at 31 to 33 tokens per second throughout.</li>
+      <li>No model drew a recognisable pelican riding a bicycle. Qwen3 got furthest: every answer is valid, coloured SVG, and in several runs a bird-like figure sits on top of the wheels.</li>
+      <li>Apertus plans in words and follows its own plan, but the plan is spatially wrong. In <code>deep-1</code> it puts the head "above" the body at a larger y value, which in SVG is lower down, and places the handlebars below the wheel hubs.</li>
+      <li>Apertus knows SVG poorly. It repeatedly writes <code>&lt;line x="…" y="…" x="…" y="…"&gt;</code> instead of <code>x1 y1 x2 y2</code>, leaves quotes open, and omits fill and stroke colours, so shapes turn black or vanish. Invalid answers were repaired the way a browser would (first attribute wins) so they could be rendered. Qwen3 made none of these mistakes.</li>
+      <li>Thinking does not help Apertus. It costs 4 to 7 times the tokens and the share of valid SVG goes down. Qwen3 thinks for half as many tokens and stays valid.</li>
+      <li>Lower temperature made Apertus worse. At 0.2, 5 of 9 runs produced no SVG: two answered that SVG cannot be created in a text interface, and three repeated themselves until they hit the 8,192-token limit. None of the four SVGs it did produce was valid.</li>
+      <li>Speed was 31 to 33 tokens per second for both models, so the difference is in what they write, not how fast.</li>
     </ul>
     <p class="muted">Found along the way: mlx-vlm 0.8.0 samples from a fixed default seed, so identical requests return identical answers even at temperature 0.8. These runs pass an explicit <code>seed</code>.</p>
   </div>

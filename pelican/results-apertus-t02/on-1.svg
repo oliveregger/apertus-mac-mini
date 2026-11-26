@@ -1,0 +1,32 @@
+<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+  <!-- Bicycle Frame -->
+  <rect x="100" y="250" width="200" height="100" />
+
+  <!-- Front Wheel -->
+  <circle cx="100" cy="275" r="20" />
+
+  <!-- Rear Wheel -->
+  <circle cx="300" cy="275" r="20" />
+
+  <!-- Handlebars -->
+  <line x="100" y="230" x="100" y="210 />
+  <line x="300" y="230" x="300" y="210 />
+
+  <!-- Pedals -->
+  <circle cx="150" cy="300" r="5 />
+  <circle cx="250" cy="300" r="5 />
+
+  <!-- Pelican Body -->
+  <path d="M 150 275 C 170 290 250 290 250 300 C 230 290 150 275 Z" />
+
+  <!-- Pelican Beak -->
+  <path d="M 180 250 L 220 275" />
+
+  <!-- Pelican Wings -->
+  <path d="M 130 250 C 140 260 150 275" />
+  <path d="M 250 250 C 240 260 230 275" />
+
+  <!-- Pelican Legs -->
+  <line x="200" y="275" x="150" y="300 />
+  <line x="200" y="275" x="250" y="300 />
+</svg>
