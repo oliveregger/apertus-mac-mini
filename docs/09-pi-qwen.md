@@ -54,3 +54,7 @@ Qwen did reason with thinking on, before the tool call and before the answer, wh
 
 - A real coding task with `edit` and `bash` over many turns. These prompts only check tool round trips and language.
 - Qwen in an interactive herdr pane (it should behave the same, since herdr only wraps Pi).
+
+## Decision: no forced reasoning for Apertus
+
+Reasoning could be forced by ending the prompt with `<think>` when thinking is on (a small template patch; mlx-vlm already handles a prompt that ends with an open `<think>`). This was not pursued on 2026-11-27: Apertus is not built for coding, and in the [pelican test](08-pelican.md) thinking made it slower without making it better. Coding goes to Qwen; Apertus stays the general-purpose model with thinking off.
