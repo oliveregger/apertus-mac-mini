@@ -57,7 +57,7 @@ pre { font: .72rem/1.45 var(--mono); max-height: 320px; overflow: auto; backgrou
   <header>
     <div class="eyebrow">Apertus 1.5 8B · 8-bit MLX vs Qwen3 8B · Mac mini M5 Pro · 2026-11-25</div>
     <h1>Pelican on a bicycle</h1>
-    <p>Simon Willison's informal benchmark: ask a text model for an SVG it has to draw from imagination. Three experiments of nine runs each on the same Mac mini: Apertus at temperature 0.8, Apertus at temperature 0.2, and Qwen3 8B as a same-size comparison. Each experiment has three runs per thinking level, with seeds 1001 to 1003.</p>
+    <p>Simon Willison's informal benchmark: ask a text model for an SVG it has to draw from imagination. Five experiments on the same Mac mini: Apertus at temperature 0.8 and 0.2, Qwen3 8B as a same-size comparison, and the two largest Qwen models that fit in 64 GB, Qwen3.6 35B-A3B and Qwen3.8 27B. Each thinking level has three runs, with seeds 1001 to 1003.</p>
     <p class="prompt">Generate an SVG of a pelican riding a bicycle</p>
   </header>
 
@@ -65,13 +65,22 @@ pre { font: .72rem/1.45 var(--mono); max-height: 320px; overflow: auto; backgrou
     <h2>What happened</h2>
     <!--TABLE-->
     <ul>
-      <li>No model drew a recognisable pelican riding a bicycle. Qwen3 got furthest: every answer is valid, coloured SVG, and in several runs a bird-like figure sits on top of the wheels.</li>
-      <li>Apertus plans in words and follows its own plan, but the plan is spatially wrong. In <code>deep-1</code> it puts the head "above" the body at a larger y value, which in SVG is lower down, and places the handlebars below the wheel hubs.</li>
-      <li>Apertus knows SVG poorly. It repeatedly writes <code>&lt;line x="…" y="…" x="…" y="…"&gt;</code> instead of <code>x1 y1 x2 y2</code>, leaves quotes open, and omits fill and stroke colours, so shapes turn black or vanish. Invalid answers were repaired the way a browser would (first attribute wins) so they could be rendered. Qwen3 made none of these mistakes.</li>
-      <li>Thinking does not help Apertus. It costs 4 to 7 times the tokens and the share of valid SVG goes down. Qwen3 thinks for half as many tokens and stays valid.</li>
-      <li>Lower temperature made Apertus worse. At 0.2, 5 of 9 runs produced no SVG: two answered that SVG cannot be created in a text interface, and three repeated themselves until they hit the 8,192-token limit. None of the four SVGs it did produce was valid.</li>
-      <li>Speed was 31 to 33 tokens per second for both models, so the difference is in what they write, not how fast.</li>
+      <li><strong>Only the larger Qwen models draw a pelican riding a bicycle.</strong> Qwen3.6 35B-A3B and Qwen3.8 27B do it in every run that finished: a pelican with its beak pouch on a proper diamond-frame bike, legs on the pedals, often wings on the handlebars, and sky, sun and road around it. All of their finished SVGs are valid.</li>
+      <li><strong>Qwen3.6 35B-A3B is the practical choice.</strong> It runs at about 85 tokens/s, so a drawing takes 20 to 40 seconds, and needs about 20 GB. Qwen3.8 27B draws slightly cleaner pelicans but runs at about 9.5 tokens/s, so one drawing takes 5 to 6 minutes, and it needs 29 to 32 GB.</li>
+      <li><strong>Reasoning effort matters for Qwen3.8.</strong> Low and medium finish in about 3,500 tokens, and medium gives the best poses. Xhigh checked its geometry carefully (for example, whether the body hides the saddle) and ran out of the 16,384-token limit in all three runs, after about 29 minutes each, without writing an SVG.</li>
+      <li><strong>Apertus 8B and Qwen3 8B do not get there.</strong> Qwen3 8B writes valid, coloured SVG but only rough shapes. Apertus writes mostly invalid SVG, gets up and down wrong in its plans, and gets worse with more thinking or lower temperature.</li>
     </ul>
+    <h2>Memory</h2>
+    <p>Footprint of the model server process, sampled every 2 to 5 seconds with macOS <code>footprint</code>, which includes MLX's GPU buffers. The Apertus server held a steady 10 GB alongside throughout.</p>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Model</th><th class="num">Loaded</th><th class="num">Peak, one run</th><th class="num">Peak, whole batch</th></tr></thead>
+      <tbody>
+        <tr><td>Apertus 1.5 8B, 8-bit (mlx-vlm)</td><td class="num">10 GB</td><td class="num">10.4 GB in the command-line test</td><td class="num">not measured</td></tr>
+        <tr><td>Qwen3.6 35B-A3B, 4-bit</td><td class="num">20.2 GB</td><td class="num">20.7 GB at 11.5k tokens</td><td class="num">not measured</td></tr>
+        <tr><td>Qwen3.8 27B, 8-bit</td><td class="num">29.4 GB</td><td class="num">about 31.6 GB at 16k tokens (load plus 2.2 GB growth)</td><td class="num">37.1 GB after 12 runs</td></tr>
+      </tbody>
+    </table></div>
+    <p>The batch peak is higher because <code>mlx_lm.server</code> keeps the caches of the last 10 conversations by default (<code>--prompt-cache-size 10</code>). <code>--prompt-cache-size</code> or <code>--prompt-cache-bytes</code> caps it. Free system memory never fell below 21%, and swap stayed unused.</p>
     <p class="muted">Found along the way: mlx-vlm 0.8.0 samples from a fixed default seed, so identical requests return identical answers even at temperature 0.8. These runs pass an explicit <code>seed</code>.</p>
   </div>
 <!--SECTIONS-->

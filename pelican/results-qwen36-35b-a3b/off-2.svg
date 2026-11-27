@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 400" width="100%" height="100%">
+  <defs>
+    <!-- Simple shadow filter -->
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="3"/>
+      <feOffset dx="2" dy="2" result="offsetblur"/>
+      <feComponentTransfer>
+        <feFuncA type="linear" slope="0.3"/>
+      </feComponentTransfer>
+      <feMerge> 
+        <feMergeNode/>
+        <feMergeNode in="SourceGraphic"/> 
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Ground / Road -->
+  <line x1="20" y1="350" x2="480" y2="350" stroke="#555" stroke-width="4" />
+
+  <!-- Bicycle Back Wheel -->
+  <g transform="translate(120, 300)">
+    <circle cx="0" cy="0" r="45" fill="none" stroke="#333" stroke-width="6"/>
+    <circle cx="0" cy="0" r="35" fill="none" stroke="#ccc" stroke-width="2"/>
+    <!-- Spokes -->
+    <path d="M0,-35 L0,35 M-35,0 L35,0 M-25,-25 L25,25 M-25,25 L25,-25" stroke="#ccc" stroke-width="2"/>
+  </g>
+
+  <!-- Bicycle Frame -->
+  <path d="M120,300 L200,300 L170,230 L120,300" fill="none" stroke="#d32f2f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M200,300 L260,240 L170,230" fill="none" stroke="#d32f2f" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M260,240 L310,290" fill="none" stroke="#d32f2f" stroke-width="6" stroke-linecap="round"/>
+
+  <!-- Bicycle Front Wheel -->
+  <g transform="translate(310, 300)">
+    <circle cx="0" cy="0" r="45" fill="none" stroke="#333" stroke-width="6"/>
+    <circle cx="0" cy="0" r="35" fill="none" stroke="#ccc" stroke-width="2"/>
+    <!-- Spokes -->
+    <path d="M0,-35 L0,35 M-35,0 L35,0 M-25,-25 L25,25 M-25,25 L25,-25" stroke="#ccc" stroke-width="2"/>
+  </g>
+
+  <!-- Handlebars -->
+  <path d="M260,240 L250,210 L270,210" fill="none" stroke="#333" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="270" cy="210" r="4" fill="#333"/>
+
+  <!-- Seat Post & Seat -->
+  <path d="M170,230 L165,220" fill="none" stroke="#333" stroke-width="5"/>
+  <path d="M150,220 Q165,215 180,220" fill="#333" stroke="none"/>
+
+  <!-- The Pelican -->
+  <g filter="url(#shadow)">
+    <!-- Back Leg (Pedaling) -->
+    <path d="M180,210 L210,250 L240,300" fill="none" stroke="#ffb74d" stroke-width="8" stroke-linecap="round"/>
+    <!-- Pedal -->
+    <line x1="230" y1="300" x2="250" y2="300" stroke="#333" stroke-width="6"/>
+
+    <!-- Body -->
+    <ellipse cx="170" cy="180" rx="50" ry="35" fill="#fff" stroke="#ddd" stroke-width="2"/>
+    
+    <!-- Neck -->
+    <path d="M190,165 Q220,120 230,110" fill="none" stroke="#fff" stroke-width="35" stroke-linecap="round"/>
+    
+    <!-- Head -->
+    <circle cx="235" cy="100" r="22" fill="#fff"/>
+    
+    <!-- Beak -->
+    <path d="M250,100 L340,115 Q345,125 260,125 Z" fill="#ffb74d"/> <!-- Upper Beak -->
+    <path d="M260,125 Q300,170 330,118 L260,125 Z" fill="#ffb74d"/> <!-- Pouch -->
+    
+    <!-- Eye -->
+    <circle cx="245" cy="95" r="3" fill="#000"/>
+    <circle cx="246" cy="94" r="1" fill="#fff"/>
+
+    <!-- Wing (Holding Handlebars) -->
+    <path d="M180,175 Q220,190 265,210" fill="none" stroke="#fff" stroke-width="15" stroke-linecap="round"/>
+    <circle cx="270" cy="210" r="8" fill="#ffb74d"/> <!-- Hand -->
+
+    <!-- Front Leg (Pedaling - Offset) -->
+    <path d="M180,210 L150,260 L190,300" fill="none" stroke="#ffb74d" stroke-width="8" stroke-linecap="round"/>
+    <!-- Pedal -->
+    <line x1="180" y1="300" x2="200" y2="300" stroke="#333" stroke-width="6"/>
+  </g>
+
+</svg>

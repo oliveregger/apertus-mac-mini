@@ -1,0 +1,29 @@
+{
+  "level": "off",
+  "run": 1,
+  "model": "mlx-community/Qwen3.6-35B-A3B-4bit",
+  "sampling": {
+    "temperature": 0.7,
+    "top_p": 0.8,
+    "top_k": 20,
+    "presence_penalty": 1.5
+  },
+  "chat_template_kwargs": {
+    "enable_thinking": false
+  },
+  "seconds": 21.4,
+  "usage": {
+    "prompt_tokens": 22,
+    "completion_tokens": 1714,
+    "total_tokens": 1736,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    }
+  },
+  "seed": 1001,
+  "finish_reason": "stop",
+  "svg_found": true,
+  "reasoning_chars": 0,
+  "content": "Here is the SVG code for a stylized pelican riding a bicycle. I have designed it using simple geometric shapes and paths to create a clean, cartoon-style illustration.\n\nYou can save the code below as an `.svg` file (e.g., `pelican_bike.svg`) and open it in any web browser or vector graphics editor.\n\n```xml\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 300\" width=\"100%\" height=\"100%\">\n  <defs>\n    <!-- Simple styles -->\n    <style>\n      .bike-frame { stroke: #d32f2f; stroke-width: 4; fill: none; stroke-linecap: round; stroke-linejoin: round; }\n      .wheel { stroke: #333; stroke-width: 4; fill: none; }\n      .spoke { stroke: #999; stroke-width: 1; }\n      .pelican-body { fill: #fff; stroke: #333; stroke-width: 2; }\n      .beak { fill: #ff9800; stroke: #333; stroke-width: 2; }\n      .pouch { fill: #ffe0b2; stroke: #333; stroke-width: 2; }\n      .leg { stroke: #ff9800; stroke-width: 4; fill: none; stroke-linecap: round; }\n      .pedal { fill: #333; stroke: #fff; stroke-width: 1; }\n    </style>\n  </defs>\n\n  <!-- Background Ground -->\n  <line x1=\"20\" y1=\"270\" x2=\"380\" y2=\"270\" stroke=\"#8bc34a\" stroke-width=\"4\" />\n\n  <!-- Back Wheel -->\n  <g transform=\"translate(100, 230)\">\n    <circle cx=\"0\" cy=\"0\" r=\"35\" class=\"wheel\" />\n    <!-- Spokes -->\n    <line x1=\"-35\" y1=\"0\" x2=\"35\" y2=\"0\" class=\"spoke\"/>\n    <line x1=\"0\" y1=\"-35\" x2=\"0\" y2=\"35\" class=\"spoke\"/>\n    <line x1=\"-25\" y1=\"-25\" x2=\"25\" y2=\"25\" class=\"spoke\"/>\n    <line x1=\"-25\" y1=\"25\" x2=\"25\" y2=\"-25\" class=\"spoke\"/>\n    <circle cx=\"0\" cy=\"0\" r=\"5\" fill=\"#d32f2f\"/>\n  </g>\n\n  <!-- Front Wheel -->\n  <g transform=\"translate(300, 230)\">\n    <circle cx=\"0\" cy=\"0\" r=\"35\" class=\"wheel\" />\n    <!-- Spokes -->\n    <line x1=\"-35\" y1=\"0\" x2=\"35\" y2=\"0\" class=\"spoke\"/>\n    <line x1=\"0\" y1=\"-35\" x2=\"0\" y2=\"35\" class=\"spoke\"/>\n    <line x1=\"-25\" y1=\"-25\" x2=\"25\" y2=\"25\" class=\"spoke\"/>\n    <line x1=\"-25\" y1=\"25\" x2=\"25\" y2=\"-25\" class=\"spoke\"/>\n    <circle cx=\"0\" cy=\"0\" r=\"5\" fill=\"#d32f2f\"/>\n  </g>\n\n  <!-- Bike Frame -->\n  <path d=\"M100,230 L180,230 L140,150 L100,230\" class=\"bike-frame\"/>\n  <path d=\"M180,230 L270,150 L300,230\" class=\"bike-frame\"/>\n  <path d=\"M140,150 L270,150\" class=\"bike-frame\"/>\n  \n  <!-- Handlebars -->\n  <path d=\"M270,150 L280,130 L260,130\" class=\"bike-frame\" />\n  <path d=\"M270,150 L265,135\" class=\"bike-frame\" />\n\n  <!-- Seat Post & Seat -->\n  <line x1=\"140\" y1=\"150\" x2=\"135\" y2=\"140\" class=\"bike-frame\"/>\n  <path d=\"M125,140 L145,140\" stroke=\"#333\" stroke-width=\"6\" stroke-linecap=\"round\"/>\n\n  <!-- Crank/Pedal Area -->\n  <circle cx=\"180\" cy=\"230\" r=\"10\" fill=\"#d32f2f\"/>\n\n  <!-- The Pelican -->\n  <g>\n    <!-- Legs (Back) -->\n    <path d=\"M160,180 L175,230\" class=\"leg\"/>\n    <rect x=\"168\" y=\"225\" width=\"14\" height=\"8\" class=\"pedal\"/>\n\n    <!-- Body -->\n    <ellipse cx=\"160\" cy=\"140\" rx=\"35\" ry=\"25\" class=\"pelican-body\" />\n    \n    <!-- Wing -->\n    <path d=\"M140,145 Q170,160 180,135\" fill=\"none\" stroke=\"#333\" stroke-width=\"2\"/>\n\n    <!-- Neck -->\n    <path d=\"M180,135 Q200,110 195,90\" class=\"pelican-body\" fill=\"none\" stroke-width=\"20\" />\n\n    <!-- Head -->\n    <circle cx=\"195\" cy=\"80\" r=\"18\" class=\"pelican-body\" />\n\n    <!-- Beak -->\n    <path d=\"M205,75 L260,85 Q260,115 230,115 L205,95\" class=\"beak\"/>\n    <path d=\"M205,82 L240,90 Q235,105 230,105\" class=\"pouch\"/>\n\n    <!-- Eye -->\n    <circle cx=\"200\" cy=\"75\" r=\"3\" fill=\"#333\"/>\n    <circle cx=\"201\" cy=\"74\" r=\"1\" fill=\"#fff\"/>\n    \n    <!-- Wing (Front, holding handlebars) -->\n    <path d=\"M180,135 L265,135\" stroke=\"#fff\" stroke-width=\"8\" stroke-linecap=\"round\"/>\n    <path d=\"M180,135 L265,135\" stroke=\"#333\" stroke-width=\"2\" stroke-linecap=\"round\"/>\n  </g>\n\n  <!-- Front Leg (Forward) -->\n  <path d=\"M160,180 L195,230\" class=\"leg\"/>\n  <rect x=\"188\" y=\"225\" width=\"14\" height=\"8\" class=\"pedal\"/>\n\n</svg>\n```",
+  "reasoning": ""
+}

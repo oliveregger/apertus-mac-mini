@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="100%" height="100%">
+  <defs>
+    <!-- Simple styles -->
+    <style>
+      .bike-frame { stroke: #d32f2f; stroke-width: 4; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+      .wheel { stroke: #333; stroke-width: 4; fill: none; }
+      .spoke { stroke: #999; stroke-width: 1; }
+      .pelican-body { fill: #fff; stroke: #333; stroke-width: 2; }
+      .beak { fill: #ff9800; stroke: #333; stroke-width: 2; }
+      .pouch { fill: #ffe0b2; stroke: #333; stroke-width: 2; }
+      .leg { stroke: #ff9800; stroke-width: 4; fill: none; stroke-linecap: round; }
+      .pedal { fill: #333; stroke: #fff; stroke-width: 1; }
+    </style>
+  </defs>
+
+  <!-- Background Ground -->
+  <line x1="20" y1="270" x2="380" y2="270" stroke="#8bc34a" stroke-width="4" />
+
+  <!-- Back Wheel -->
+  <g transform="translate(100, 230)">
+    <circle cx="0" cy="0" r="35" class="wheel" />
+    <!-- Spokes -->
+    <line x1="-35" y1="0" x2="35" y2="0" class="spoke"/>
+    <line x1="0" y1="-35" x2="0" y2="35" class="spoke"/>
+    <line x1="-25" y1="-25" x2="25" y2="25" class="spoke"/>
+    <line x1="-25" y1="25" x2="25" y2="-25" class="spoke"/>
+    <circle cx="0" cy="0" r="5" fill="#d32f2f"/>
+  </g>
+
+  <!-- Front Wheel -->
+  <g transform="translate(300, 230)">
+    <circle cx="0" cy="0" r="35" class="wheel" />
+    <!-- Spokes -->
+    <line x1="-35" y1="0" x2="35" y2="0" class="spoke"/>
+    <line x1="0" y1="-35" x2="0" y2="35" class="spoke"/>
+    <line x1="-25" y1="-25" x2="25" y2="25" class="spoke"/>
+    <line x1="-25" y1="25" x2="25" y2="-25" class="spoke"/>
+    <circle cx="0" cy="0" r="5" fill="#d32f2f"/>
+  </g>
+
+  <!-- Bike Frame -->
+  <path d="M100,230 L180,230 L140,150 L100,230" class="bike-frame"/>
+  <path d="M180,230 L270,150 L300,230" class="bike-frame"/>
+  <path d="M140,150 L270,150" class="bike-frame"/>
+  
+  <!-- Handlebars -->
+  <path d="M270,150 L280,130 L260,130" class="bike-frame" />
+  <path d="M270,150 L265,135" class="bike-frame" />
+
+  <!-- Seat Post & Seat -->
+  <line x1="140" y1="150" x2="135" y2="140" class="bike-frame"/>
+  <path d="M125,140 L145,140" stroke="#333" stroke-width="6" stroke-linecap="round"/>
+
+  <!-- Crank/Pedal Area -->
+  <circle cx="180" cy="230" r="10" fill="#d32f2f"/>
+
+  <!-- The Pelican -->
+  <g>
+    <!-- Legs (Back) -->
+    <path d="M160,180 L175,230" class="leg"/>
+    <rect x="168" y="225" width="14" height="8" class="pedal"/>
+
+    <!-- Body -->
+    <ellipse cx="160" cy="140" rx="35" ry="25" class="pelican-body" />
+    
+    <!-- Wing -->
+    <path d="M140,145 Q170,160 180,135" fill="none" stroke="#333" stroke-width="2"/>
+
+    <!-- Neck -->
+    <path d="M180,135 Q200,110 195,90" class="pelican-body" fill="none" stroke-width="20" />
+
+    <!-- Head -->
+    <circle cx="195" cy="80" r="18" class="pelican-body" />
+
+    <!-- Beak -->
+    <path d="M205,75 L260,85 Q260,115 230,115 L205,95" class="beak"/>
+    <path d="M205,82 L240,90 Q235,105 230,105" class="pouch"/>
+
+    <!-- Eye -->
+    <circle cx="200" cy="75" r="3" fill="#333"/>
+    <circle cx="201" cy="74" r="1" fill="#fff"/>
+    
+    <!-- Wing (Front, holding handlebars) -->
+    <path d="M180,135 L265,135" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
+    <path d="M180,135 L265,135" stroke="#333" stroke-width="2" stroke-linecap="round"/>
+  </g>
+
+  <!-- Front Leg (Forward) -->
+  <path d="M160,180 L195,230" class="leg"/>
+  <rect x="188" y="225" width="14" height="8" class="pedal"/>
+
+</svg>

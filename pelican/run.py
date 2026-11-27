@@ -1,6 +1,11 @@
 """Simon Willison's pelican benchmark against a local OpenAI-compatible server, at several thinking levels.
 
     run.py [--runs 3] [--temp 0.8] [--out results] [--url ...] [--model ...]
+           [--levels off,on,deep] [--profile qwen] [--max-tokens 8192]
+
+--profile qwen uses Qwen's recommended sampling instead of --temp/--top-p: thinking runs
+temperature 0.6, top_p 0.95, top_k 20; non-thinking runs 0.7, 0.8, top_k 20, presence_penalty 1.5.
+Levels low/medium/xhigh turn thinking on and pass reasoning_effort to the chat template (Qwen3.8).
 """
 import argparse, json, re, time, urllib.request, pathlib
 
@@ -12,6 +17,9 @@ LEVELS = {
     "off":  dict(thinking=False, system=None),
     "on":   dict(thinking=True,  system=None),
     "deep": dict(thinking=True,  system=DEEP),
+    "low":    dict(thinking=True, system=None, effort="low"),
+    "medium": dict(thinking=True, system=None, effort="medium"),
+    "xhigh":  dict(thinking=True, system=None, effort="xhigh"),
 }
 
 ap = argparse.ArgumentParser()
@@ -21,21 +29,32 @@ ap.add_argument("--top-p", type=float, default=0.9)
 ap.add_argument("--out", default="results")
 ap.add_argument("--url", default="http://127.0.0.1:8080/v1/chat/completions")
 ap.add_argument("--model", default="m1rkocasu/Apertus-v1.5-8B-MLX-8bit")
+ap.add_argument("--levels", default="off,on,deep")
+ap.add_argument("--profile", choices=["fixed", "qwen"], default="fixed")
+ap.add_argument("--max-tokens", type=int, default=8192)
 a = ap.parse_args()
 
 OUT = pathlib.Path(__file__).parent / a.out
 OUT.mkdir(exist_ok=True)
 
-for level, cfg in LEVELS.items():
+for level in a.levels.split(","):
+    cfg = LEVELS[level]
+    if a.profile == "qwen":
+        sampling = ({"temperature": 0.6, "top_p": 0.95, "top_k": 20} if cfg["thinking"] else
+                    {"temperature": 0.7, "top_p": 0.8, "top_k": 20, "presence_penalty": 1.5})
+    else:
+        sampling = {"temperature": a.temp, "top_p": a.top_p}
+    kwargs = {"enable_thinking": cfg["thinking"]}
+    if cfg.get("effort"):
+        kwargs["reasoning_effort"] = cfg["effort"]
     for i in range(1, a.runs + 1):
         msgs = ([{"role": "system", "content": cfg["system"]}] if cfg["system"] else []) + \
                [{"role": "user", "content": PROMPT}]
-        body = {"model": a.model, "messages": msgs, "max_tokens": 8192,
-                "temperature": a.temp, "top_p": a.top_p, "seed": 1000 + i,
-                "chat_template_kwargs": {"enable_thinking": cfg["thinking"]}}
+        body = {"model": a.model, "messages": msgs, "max_tokens": a.max_tokens,
+                **sampling, "seed": 1000 + i, "chat_template_kwargs": kwargs}
         req = urllib.request.Request(a.url, json.dumps(body).encode(), {"Content-Type": "application/json"})
         t = time.time()
-        r = json.load(urllib.request.urlopen(req, timeout=1800))
+        r = json.load(urllib.request.urlopen(req, timeout=3600))
         secs = time.time() - t
         m = r["choices"][0]["message"]
         content = m.get("content") or ""
@@ -49,7 +68,7 @@ for level, cfg in LEVELS.items():
         name = f"{level}-{i}"
         if svg:
             (OUT / f"{name}.svg").write_text(svg)
-        meta = {"level": level, "run": i, "model": a.model, "temperature": a.temp, "top_p": a.top_p,
+        meta = {"level": level, "run": i, "model": a.model, "sampling": sampling, "chat_template_kwargs": kwargs,
                 "seconds": round(secs, 1), "usage": r.get("usage"),
                 "seed": 1000 + i, "finish_reason": r["choices"][0].get("finish_reason"),
                 "svg_found": bool(svg), "reasoning_chars": len(reasoning), "content": content,

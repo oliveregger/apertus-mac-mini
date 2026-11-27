@@ -1,0 +1,47 @@
+{
+  "low-1": {
+    "valid_xml": true,
+    "rendered": true,
+    "error": ""
+  },
+  "low-2": {
+    "valid_xml": true,
+    "rendered": true,
+    "error": ""
+  },
+  "low-3": {
+    "valid_xml": true,
+    "rendered": true,
+    "error": ""
+  },
+  "medium-1": {
+    "valid_xml": true,
+    "rendered": true,
+    "error": ""
+  },
+  "medium-2": {
+    "valid_xml": true,
+    "rendered": true,
+    "error": ""
+  },
+  "medium-3": {
+    "valid_xml": true,
+    "rendered": true,
+    "error": ""
+  },
+  "off-1": {
+    "valid_xml": true,
+    "rendered": true,
+    "error": ""
+  },
+  "off-2": {
+    "valid_xml": true,
+    "rendered": true,
+    "error": ""
+  },
+  "off-3": {
+    "valid_xml": true,
+    "rendered": true,
+    "error": ""
+  }
+}

@@ -10,11 +10,22 @@ EXPERIMENTS = [
     ("results-qwen3", "qwen3", "Qwen3 8B, temperature 0.6",
      "A code-heavy model of the same size and quantization (mlx-community/Qwen3-8B-8bit) via mlx-lm, "
      "at Qwen's recommended thinking settings: temperature 0.6, top_p 0.95."),
+    ("results-qwen36-35b-a3b", "qwen36", "Qwen3.6 35B-A3B, 4-bit",
+     "A mixture-of-experts model with 3B active parameters per token (mlx-community/Qwen3.6-35B-A3B-4bit), "
+     "about 80 tokens/s on this machine. Thinking runs use temperature 0.6, top_p 0.95, top_k 20; "
+     "non-thinking runs 0.7, 0.8, top_k 20, presence_penalty 1.5. Limit 16,384 tokens."),
+    ("results-qwen38-27b", "qwen38", "Qwen3.8 27B, 8-bit",
+     "The newest dense Qwen model that fits (mlx-community/Qwen3.8-27B-8bit), about 9.5 tokens/s. "
+     "Its chat template has a reasoning_effort setting, so the levels here are off, low, medium and xhigh "
+     "(the default). Same sampling as Qwen3.6. Limit 16,384 tokens."),
 ]
 LEVELS = [
     ("off", "Thinking off"),
     ("on", "Thinking on"),
     ("deep", "Thinking on, asked to plan"),
+    ("low", "Reasoning effort low"),
+    ("medium", "Reasoning effort medium"),
+    ("xhigh", "Reasoning effort xhigh"),
 ]
 
 def load(d, name):
@@ -29,7 +40,8 @@ def card(d, name):
         png = base64.b64encode((R / f"{name}.png").read_bytes()).decode()
         img = f'<img src="data:image/png;base64,{png}" alt="Drawing, run {name}">'
     else:
-        img = '<div class="empty">No SVG in the answer</div>'
+        img = ('<div class="empty">Hit the token limit before writing an SVG</div>' if m.get("finish_reason") == "length"
+               else '<div class="empty">No SVG in the answer</div>')
     svg = html.escape((R / f"{name}.svg").read_text()) if (R / f"{name}.svg").exists() else ""
     pill = ('<span class="pill ok">valid SVG</span>' if s["valid_xml"]
             else '<span class="pill bad">invalid XML, repaired to render</span>' if s["rendered"]
@@ -54,6 +66,8 @@ for d, anchor, title, desc in EXPERIMENTS:
     levels_html = []
     for key, ltitle in LEVELS:
         names = sorted(p.stem for p in (HERE / d).glob(f"{key}-*.json"))
+        if not names:
+            continue
         metas = [load(d, n) for n in names]
         secs = sum(m["seconds"] for _, m, _ in metas) / len(metas)
         toks = sum(m["usage"]["completion_tokens"] for _, m, _ in metas) / len(metas)

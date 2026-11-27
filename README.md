@@ -31,7 +31,7 @@ Details and alternatives: [docs/01-model-selection.md](docs/01-model-selection.m
 | 3b | Image and audio input | [02-setup-mlx](docs/02-setup-mlx.md) | done, synthetic inputs only |
 | 4 | Serve an API, start at login, tool calling, Pi in herdr | [03-serving-and-herdr](docs/03-serving-and-herdr.md) | done, reboot test open |
 | 4b | Demo video: chat and web search tool call in Pi | [07-demo](docs/07-demo.md) | done |
-| 4c | Pelican on a bicycle SVG test at three thinking levels, vs Qwen3 8B | [08-pelican](docs/08-pelican.md) | done |
+| 4c | Pelican on a bicycle SVG test by thinking level, vs Qwen 8B to 35B, with memory | [08-pelican](docs/08-pelican.md) | done |
 | 5 | Measure tokens/s and memory, record results | [04-benchmarks](docs/04-benchmarks.md) | first numbers only |
 | 6 | Optional: GGUF route with llama.cpp or Ollama | [05-gguf-llama-cpp-ollama](docs/05-gguf-llama-cpp-ollama.md) | planned |
 | 7 | Optional: Apertus 1.5 70B, self-quantized to 4-bit | [06-apertus-70b](docs/06-apertus-70b.md) | planned |

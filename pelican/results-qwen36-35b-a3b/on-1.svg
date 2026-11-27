@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="100%" height="100%">
+  <defs>
+    <!-- Sky Gradient -->
+    <linearGradient id="skyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#87CEEB;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#E0F7FA;stop-opacity:1" />
+    </linearGradient>
+    
+    <!-- Pelican Body Gradient -->
+    <linearGradient id="pelicanGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#FF9800;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#F57C00;stop-opacity:1" />
+    </linearGradient>
+
+    <!-- Shadow Filter -->
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#000000" flood-opacity="0.2"/>
+    </filter>
+  </defs>
+
+  <!-- Background: Sky -->
+  <rect width="800" height="600" fill="url(#skyGrad)" />
+
+  <!-- Background: Sun -->
+  <circle cx="700" cy="100" r="45" fill="#FFEB3B" filter="url(#shadow)" />
+
+  <!-- Background: Clouds -->
+  <path d="M 150 120 Q 170 90 210 100 Q 240 80 270 110 Q 300 110 300 140 L 150 140 Z" fill="#FFFFFF" opacity="0.9" filter="url(#shadow)"/>
+  <path d="M 550 160 Q 570 130 610 140 Q 640 120 670 150 Q 700 150 700 180 L 550 180 Z" fill="#FFFFFF" opacity="0.9" filter="url(#shadow)"/>
+
+  <!-- Background: Hills -->
+  <path d="M 0 450 Q 200 400 400 450 T 800 420 L 800 600 L 0 600 Z" fill="#81C784" />
+  <path d="M 0 480 Q 250 440 500 490 T 800 450 L 800 600 L 0 600 Z" fill="#66BB6A" />
+
+  <!-- Ground -->
+  <rect y="480" width="800" height="120" fill="#AED581" />
+  <line x1="0" y1="480" x2="800" y2="480" stroke="#4CAF50" stroke-width="4" />
+
+  <!-- ================= BICYCLE ================= -->
+  <g id="bicycle" filter="url(#shadow)">
+    <!-- Back Wheel -->
+    <circle cx="250" cy="430" r="65" fill="none" stroke="#333333" stroke-width="12" />
+    <circle cx="250" cy="430" r="55" fill="none" stroke="#555555" stroke-width="4" />
+    <circle cx="250" cy="430" r="10" fill="#555555" />
+    <!-- Back Spokes -->
+    <path d="M 250 375 L 250 485 M 195 430 L 305 430 M 211 391 L 289 469 M 211 469 L 289 391" stroke="#888888" stroke-width="2" />
+
+    <!-- Front Wheel -->
+    <circle cx="550" cy="430" r="65" fill="none" stroke="#333333" stroke-width="12" />
+    <circle cx="550" cy="430" r="55" fill="none" stroke="#555555" stroke-width="4" />
+    <circle cx="550" cy="430" r="10" fill="#555555" />
+    <!-- Front Spokes -->
+    <path d="M 550 375 L 550 485 M 495 430 L 605 430 M 511 391 L 589 469 M 511 469 L 589 391" stroke="#888888" stroke-width="2" />
+
+    <!-- Bicycle Frame (Red) -->
+    <path d="M 250 430 L 350 300 L 480 300 L 550 430 M 350 300 L 300 430" fill="none" stroke="#E53935" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+    
+    <!-- Seat Post & Seat -->
+    <line x1="350" y1="300" x2="330" y2="250" stroke="#333333" stroke-width="8" />
+    <path d="M 310 250 C 310 240 350 240 350 250 C 350 260 310 260 310 250 Z" fill="#222222" />
+
+    <!-- Handlebar Post & Handlebars -->
+    <line x1="480" y1="300" x2="490" y2="230" stroke="#333333" stroke-width="8" />
+    <path d="M 470 230 L 510 230" stroke="#333333" stroke-width="8" stroke-linecap="round" />
+    <circle cx="470" cy="230" r="6" fill="#FF5722" />
+    <circle cx="510" cy="230" r="6" fill="#FF5722" />
+
+    <!-- Pedals & Crank -->
+    <circle cx="390" cy="430" r="18" fill="#555555" />
+    <line x1="390" y1="430" x2="350" y2="460" stroke="#333333" stroke-width="8" stroke-linecap="round" />
+    <line x1="390" y1="430" x2="430" y2="400" stroke="#333333" stroke-width="8" stroke-linecap="round" />
+    <rect x="335" y="455" width="30" height="10" rx="3" fill="#333333" />
+    <rect x="415" y="395" width="30" height="10" rx="3" fill="#333333" />
+
+    <!-- Front Basket -->
+    <path d="M 530 280 L 570 280 L 560 330 L 540 330 Z" fill="none" stroke="#FFC107" stroke-width="4" stroke-linejoin="round" />
+    <line x1="540" y1="295" x2="560" y2="295" stroke="#FFC107" stroke-width="3" />
+    <line x1="535" y1="310" x2="565" y2="310" stroke="#FFC107" stroke-width="3" />
+    <line x1="545" y1="280" x2="545" y2="330" stroke="#FFC107" stroke-width="3" />
+    <line x1="555" y1="280" x2="555" y2="330" stroke="#FFC107" stroke-width="3" />
+  </g>
+
+  <!-- ================= PELICAN ================= -->
+  <g id="pelican" filter="url(#shadow)">
+    <!-- Back Leg (Pedaling Back) -->
+    <path d="M 340 240 L 380 260 L 430 400 L 435 395" fill="none" stroke="#FF9800" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" />
+    <!-- Back Foot -->
+    <path d="M 420 395 L 450 395 L 445 405 L 425 405 Z" fill="#FF9800" />
+
+    <!-- Body -->
+    <ellipse cx="380" cy="220" rx="75" ry="55" fill="url(#pelicanGrad)" transform="rotate(-15 380 220)" />
+    
+    <!-- Wing (Holding Handlebars) -->
+    <path d="M 380 200 C 420 180 460 200 480 220 C 460 240 420 230 380 220 Z" fill="#E65100" />
+    
+    <!-- Neck -->
+    <path d="M 430 190 C 450 140 460 100 480 90" fill="none" stroke="url(#pelicanGrad)" stroke-width="35" stroke-linecap="round" />
+    
+    <!-- Head -->
+    <circle cx="490" cy="80" r="30" fill="url(#pelicanGrad)" />
+    
+    <!-- Eye -->
+    <circle cx="500" cy="70" r="6" fill="#FFFFFF" />
+    <circle cx="502" cy="70" r="3" fill="#000000" />
+    <circle cx="503" cy="69" r="1" fill="#FFFFFF" />
+    
+    <!-- Beak (Top) -->
+    <path d="M 515 85 C 580 85 620 95 630 110 C 600 115 530 105 510 100 Z" fill="#FF9800" />
+    
+    <!-- Beak Pouch (Bottom) -->
+    <path d="M 510 100 C 560 105 610 120 620 135 C 580 145 520 115 510 110 Z" fill="#FFB74D" />
+    
+    <!-- Front Leg (Pedaling Front) -->
+    <path d="M 420 240 L 400 280 L 430 400 L 425 405" fill="none" stroke="#FF9800" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" />
+    <!-- Front Foot -->
+    <path d="M 410 405 L 440 405 L 435 415 L 415 415 Z" fill="#FF9800" />
+
+    <!-- Hands/Feet on Handlebars -->
+    <circle cx="470" cy="230" r="10" fill="#E65100" />
+    <circle cx="510" cy="230" r="10" fill="#E65100" />
+  </g>
+
+  <!-- Foreground Details: Grass Tufts -->
+  <path d="M 100 480 Q 105 460 110 480 Q 115 465 120 480" fill="none" stroke="#4CAF50" stroke-width="3" stroke-linecap="round" />
+  <path d="M 650 480 Q 655 450 660 480 Q 665 460 670 480" fill="none" stroke="#4CAF50" stroke-width="3" stroke-linecap="round" />
+  <path d="M 750 480 Q 755 465 760 480 Q 765 470 770 480" fill="none" stroke="#4CAF50" stroke-width="3" stroke-linecap="round" />
+
+  <!-- Small Flowers -->
+  <circle cx="150" cy="470" r="4" fill="#E91E63" />
+  <circle cx="150" cy="470" r="2" fill="#FFEB3B" />
+  <circle cx="700" cy="475" r="4" fill="#E91E63" />
+  <circle cx="700" cy="475" r="2" fill="#FFEB3B" />
+</svg>
