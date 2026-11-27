@@ -52,8 +52,7 @@ Qwen did reason with thinking on, before the tool call and before the answer, wh
 
 ## Not tested
 
-- A real coding task with `edit` and `bash` over many turns. These prompts only check tool round trips and language.
-- Qwen in an interactive herdr pane (it should behave the same, since herdr only wraps Pi).
+- A longer coding task over many turns. These prompts only check tool round trips and language; the [tutorial](10-tutorial-pi-qwen.md) adds a short `write`, `bash` and `edit` session in a herdr pane.
 
 ## Decision: no forced reasoning for Apertus
 
