@@ -1,0 +1,654 @@
+[
+ {
+  "model": "apertus",
+  "test": "chat",
+  "thinking": "off",
+  "run": "1",
+  "seconds": 2.070000171661377,
+  "calls": [],
+  "leaked": false,
+  "out_tokens": 43,
+  "error": null,
+  "final": "Das Matterhorn ist ein berühmter Berg in den Schweizer Alpen an der Grenze zu Italien. Es ist bekannt für seine markante pyramidenförmige Silhouette und gilt als eines der Wahrzeichen der Schweiz."
+ },
+ {
+  "model": "apertus",
+  "test": "chat",
+  "thinking": "off",
+  "run": "2",
+  "seconds": 2.069999933242798,
+  "calls": [],
+  "leaked": false,
+  "out_tokens": 43,
+  "error": null,
+  "final": "Das Matterhorn ist ein berühmter Berg in den Schweizer Alpen an der Grenze zu Italien. Es ist bekannt für seine markante pyramidenförmige Silhouette und gilt als eines der Wahrzeichen der Schweiz."
+ },
+ {
+  "model": "apertus",
+  "test": "chat",
+  "thinking": "off",
+  "run": "3",
+  "seconds": 2.059999942779541,
+  "calls": [],
+  "leaked": false,
+  "out_tokens": 43,
+  "error": null,
+  "final": "Das Matterhorn ist ein berühmter Berg in den Schweizer Alpen an der Grenze zu Italien. Es ist bekannt für seine markante pyramidenförmige Silhouette und gilt als eines der Wahrzeichen der Schweiz."
+ },
+ {
+  "model": "apertus",
+  "test": "chat",
+  "thinking": "on",
+  "run": "1",
+  "seconds": 6.730000019073486,
+  "calls": [
+   [
+    "web_search",
+    {
+     "query": "What is the Matterhorn",
+     "count": 1
+    }
+   ]
+  ],
+  "leaked": true,
+  "out_tokens": 164,
+  "error": null,
+  "final": "The Matterhorn is a famous mountain peak located on the border between Switzerland and Italy, known for its distinctive pyramidal shape. It stands at 4,478 meters above sea level and is a symbol of the Alps, often described as the most beautiful mountain in the world."
+ },
+ {
+  "model": "apertus",
+  "test": "chat",
+  "thinking": "on",
+  "run": "2",
+  "seconds": 6.710000038146973,
+  "calls": [
+   [
+    "web_search",
+    {
+     "query": "What is the Matterhorn",
+     "count": 1
+    }
+   ]
+  ],
+  "leaked": true,
+  "out_tokens": 164,
+  "error": null,
+  "final": "The Matterhorn is a famous mountain peak located on the border between Switzerland and Italy, known for its distinctive pyramidal shape. It stands at 4,478 meters above sea level and is a symbol of the Alps, often described as the most beautiful mountain in the world."
+ },
+ {
+  "model": "apertus",
+  "test": "chat",
+  "thinking": "on",
+  "run": "3",
+  "seconds": 6.7200000286102295,
+  "calls": [
+   [
+    "web_search",
+    {
+     "query": "What is the Matterhorn",
+     "count": 1
+    }
+   ]
+  ],
+  "leaked": true,
+  "out_tokens": 164,
+  "error": null,
+  "final": "The Matterhorn is a famous mountain peak located on the border between Switzerland and Italy, known for its distinctive pyramidal shape. It stands at 4,478 meters above sea level and is a symbol of the Alps, often described as the most beautiful mountain in the world."
+ },
+ {
+  "model": "apertus",
+  "test": "read",
+  "thinking": "off",
+  "run": "1",
+  "seconds": 3.7899999618530273,
+  "calls": [
+   [
+    "read",
+    {
+     "path": "notiz.txt",
+     "limit": 2000,
+     "offset": 1
+    }
+   ]
+  ],
+  "leaked": false,
+  "out_tokens": 50,
+  "error": null,
+  "final": "Der Hauptort der Schweiz ist Bern."
+ },
+ {
+  "model": "apertus",
+  "test": "read",
+  "thinking": "off",
+  "run": "2",
+  "seconds": 2.879999876022339,
+  "calls": [
+   [
+    "read",
+    {
+     "path": "notiz.txt",
+     "limit": 2000,
+     "offset": 1
+    }
+   ]
+  ],
+  "leaked": false,
+  "out_tokens": 50,
+  "error": null,
+  "final": "Der Hauptort der Schweiz ist Bern."
+ },
+ {
+  "model": "apertus",
+  "test": "read",
+  "thinking": "off",
+  "run": "3",
+  "seconds": 2.879999876022339,
+  "calls": [
+   [
+    "read",
+    {
+     "path": "notiz.txt",
+     "limit": 2000,
+     "offset": 1
+    }
+   ]
+  ],
+  "leaked": false,
+  "out_tokens": 50,
+  "error": null,
+  "final": "Der Hauptort der Schweiz ist Bern."
+ },
+ {
+  "model": "apertus",
+  "test": "read",
+  "thinking": "on",
+  "run": "1",
+  "seconds": 2.880000114440918,
+  "calls": [
+   [
+    "read",
+    {
+     "path": "notiz.txt",
+     "limit": 2000,
+     "offset": 1
+    }
+   ]
+  ],
+  "leaked": false,
+  "out_tokens": 50,
+  "error": null,
+  "final": "Der Hauptort der Schweiz ist Bern."
+ },
+ {
+  "model": "apertus",
+  "test": "read",
+  "thinking": "on",
+  "run": "2",
+  "seconds": 2.879999876022339,
+  "calls": [
+   [
+    "read",
+    {
+     "path": "notiz.txt",
+     "limit": 2000,
+     "offset": 1
+    }
+   ]
+  ],
+  "leaked": false,
+  "out_tokens": 50,
+  "error": null,
+  "final": "Der Hauptort der Schweiz ist Bern."
+ },
+ {
+  "model": "apertus",
+  "test": "read",
+  "thinking": "on",
+  "run": "3",
+  "seconds": 2.870000123977661,
+  "calls": [
+   [
+    "read",
+    {
+     "path": "notiz.txt",
+     "limit": 2000,
+     "offset": 1
+    }
+   ]
+  ],
+  "leaked": false,
+  "out_tokens": 50,
+  "error": null,
+  "final": "Der Hauptort der Schweiz ist Bern."
+ },
+ {
+  "model": "apertus",
+  "test": "search",
+  "thinking": "off",
+  "run": "1",
+  "seconds": 4.759999990463257,
+  "calls": [
+   [
+    "web_search",
+    {
+     "query": "Apertus language model developer and release date",
+     "count": 3,
+     "lang": "en"
+    }
+   ]
+  ],
+  "leaked": false,
+  "out_tokens": 95,
+  "error": null,
+  "final": "The Apertus language model was developed by the Swiss AI Initiative, a collaboration between EPFL, ETH Zurich, and the Swiss National Supercomputing Centre. It was first released on September 2, 2025."
+ },
+ {
+  "model": "apertus",
+  "test": "search",
+  "thinking": "off",
+  "run": "2",
+  "seconds": 4.740000009536743,
+  "calls": [
+   [
+    "web_search",
+    {
+     "query": "Apertus language model developer and release date",
+     "count": 3,
+     "lang": "en"
+    }
+   ]
+  ],
+  "leaked": false,
+  "out_tokens": 95,
+  "error": null,
+  "final": "The Apertus language model was developed by the Swiss AI Initiative, a collaboration between EPFL, ETH Zurich, and the Swiss National Supercomputing Centre. It was first released on September 2, 2025."
+ },
+ {
+  "model": "apertus",
+  "test": "search",
+  "thinking": "off",
+  "run": "3",
+  "seconds": 4.75,
+  "calls": [
+   [
+    "web_search",
+    {
+     "query": "Apertus language model developer and release date",
+     "count": 3,
+     "lang": "en"
+    }
+   ]
+  ],
+  "leaked": false,
+  "out_tokens": 95,
+  "error": null,
+  "final": "The Apertus language model was developed by the Swiss AI Initiative, a collaboration between EPFL, ETH Zurich, and the Swiss National Supercomputing Centre. It was first released on September 2, 2025."
+ },
+ {
+  "model": "apertus",
+  "test": "search",
+  "thinking": "on",
+  "run": "1",
+  "seconds": 4.7799999713897705,
+  "calls": [
+   [
+    "web_search",
+    {
+     "query": "Apertus language model developer and release date",
+     "count": 3,
+     "lang": "en"
+    }
+   ]
+  ],
+  "leaked": false,
+  "out_tokens": 95,
+  "error": null,
+  "final": "The Apertus language model was developed by the Swiss AI Initiative, a collaboration between EPFL, ETH Zurich, and the Swiss National Supercomputing Centre. It was first released on September 2, 2025."
+ },
+ {
+  "model": "apertus",
+  "test": "search",
+  "thinking": "on",
+  "run": "2",
+  "seconds": 4.789999961853027,
+  "calls": [
+   [
+    "web_search",
+    {
+     "query": "Apertus language model developer and release date",
+     "count": 3,
+     "lang": "en"
+    }
+   ]
+  ],
+  "leaked": false,
+  "out_tokens": 95,
+  "error": null,
+  "final": "The Apertus language model was developed by the Swiss AI Initiative, a collaboration between EPFL, ETH Zurich, and the Swiss National Supercomputing Centre. It was first released on September 2, 2025."
+ },
+ {
+  "model": "apertus",
+  "test": "search",
+  "thinking": "on",
+  "run": "3",
+  "seconds": 4.759999990463257,
+  "calls": [
+   [
+    "web_search",
+    {
+     "query": "Apertus language model developer and release date",
+     "count": 3,
+     "lang": "en"
+    }
+   ]
+  ],
+  "leaked": false,
+  "out_tokens": 95,
+  "error": null,
+  "final": "The Apertus language model was developed by the Swiss AI Initiative, a collaboration between EPFL, ETH Zurich, and the Swiss National Supercomputing Centre. It was first released on September 2, 2025."
+ },
+ {
+  "model": "qwen36",
+  "test": "chat",
+  "thinking": "off",
+  "run": "1",
+  "seconds": 0.9199998378753662,
+  "calls": [],
+  "leaked": false,
+  "out_tokens": 55,
+  "error": null,
+  "final": "Das Matterhorn ist ein 4'478 Meter hoher Berg in den Alpen an der Grenze zwischen der Schweiz und Italien. Er ist einer der bekanntesten Berge der Welt und zeichnet sich durch seine markante pyramidenförmige Gestalt aus."
+ },
+ {
+  "model": "qwen36",
+  "test": "chat",
+  "thinking": "off",
+  "run": "2",
+  "seconds": 0.7400000095367432,
+  "calls": [],
+  "leaked": false,
+  "out_tokens": 45,
+  "error": null,
+  "final": "Das Matterhorn ist ein 4.478 Meter hoher Berg in den Alpen an der Grenze zwischen der Schweiz und Italien. Er ist einer der bekanntesten Berge der Welt und ein Symbol für die Schweizer Alpen."
+ },
+ {
+  "model": "qwen36",
+  "test": "chat",
+  "thinking": "off",
+  "run": "3",
+  "seconds": 0.9900000095367432,
+  "calls": [],
+  "leaked": false,
+  "out_tokens": 67,
+  "error": null,
+  "final": "Grüezi! Das Matterhorn ist ein 4'478 Meter hoher Berg in den Penniner Alpen an der Grenze zwischen der Schweiz und Italien. Er ist einer der bekanntesten Berge der Welt und gilt als Symbol der Alpen sowie als eine der schwierigsten 4'000er-Bergbesteigungen."
+ },
+ {
+  "model": "qwen36",
+  "test": "chat",
+  "thinking": "on",
+  "run": "1",
+  "seconds": 6.980000019073486,
+  "calls": [],
+  "leaked": false,
+  "out_tokens": 591,
+  "error": null,
+  "final": "Das Matterhorn ist ein 4.478 Meter hoher Berg in den Schweizer Alpen, der direkt an der Grenze zwischen der Schweiz und Italien liegt. Dank seiner charakteristischen pyramidenförmigen Silhouette gilt er als einer der bekanntesten und ikonischsten Gipfel der Welt."
+ },
+ {
+  "model": "qwen36",
+  "test": "chat",
+  "thinking": "on",
+  "run": "2",
+  "seconds": 5.5,
+  "calls": [],
+  "leaked": false,
+  "out_tokens": 462,
+  "error": null,
+  "final": "Das Matterhorn ist ein 4.478 Meter hoher Berg in den Penniner Alpen, der direkt an der Grenze zwischen der Schweiz und Italien liegt. Er ist weltweit vor allem für seine markante, fast perfekte pyramidenförmige Silhouette bekannt und gilt als eines der ikonischsten Symbole der Alpen."
+ },
+ {
+  "model": "qwen36",
+  "test": "chat",
+  "thinking": "on",
+  "run": "3",
+  "seconds": 4.340000152587891,
+  "calls": [],
+  "leaked": false,
+  "out_tokens": 361,
+  "error": null,
+  "final": "Das Matterhorn ist ein 4.478 Meter hoher Berg in den Walliser Alpen, der an der Grenze zwischen der Schweiz und Italien liegt. Dank seiner markanten pyramidenförmigen Silhouette gilt er als eines der bekanntesten und ikonischsten Symbole der Alpen."
+ },
+ {
+  "model": "qwen36",
+  "test": "read",
+  "thinking": "off",
+  "run": "1",
+  "seconds": 1.0699999332427979,
+  "calls": [
+   [
+    "read",
+    {
+     "path": "/Users/oegger/apertus-mac-mini/pitest/notiz.txt"
+    }
+   ]
+  ],
+  "leaked": false,
+  "out_tokens": 57,
+  "error": null,
+  "final": "Der Hauptort der Schweiz ist **Bern**. Es ist der Sitz von Bundesrat und Parlament."
+ },
+ {
+  "model": "qwen36",
+  "test": "read",
+  "thinking": "off",
+  "run": "2",
+  "seconds": 0.9700000286102295,
+  "calls": [
+   [
+    "read",
+    {
+     "path": "/Users/oegger/apertus-mac-mini/pitest/notiz.txt"
+    }
+   ]
+  ],
+  "leaked": false,
+  "out_tokens": 64,
+  "error": null,
+  "final": "Laut der Datei **notiz.txt** ist der Hauptort **Bern**. Er ist der Sitz von Bundesrat und Parlament."
+ },
+ {
+  "model": "qwen36",
+  "test": "read",
+  "thinking": "off",
+  "run": "3",
+  "seconds": 0.9000000953674316,
+  "calls": [
+   [
+    "read",
+    {
+     "path": "/Users/oegger/apertus-mac-mini/pitest/notiz.txt"
+    }
+   ]
+  ],
+  "leaked": false,
+  "out_tokens": 57,
+  "error": null,
+  "final": "Der Hauptort der Schweiz ist **Bern**. Er ist der Sitz von Bundesrat und Parlament."
+ },
+ {
+  "model": "qwen36",
+  "test": "read",
+  "thinking": "on",
+  "run": "1",
+  "seconds": 1.8599998950958252,
+  "calls": [
+   [
+    "read",
+    {
+     "path": "notiz.txt"
+    }
+   ]
+  ],
+  "leaked": false,
+  "out_tokens": 119,
+  "error": null,
+  "final": "Der Hauptort der Schweiz ist **Bern**, der Sitz von Bundesrat und Parlament."
+ },
+ {
+  "model": "qwen36",
+  "test": "read",
+  "thinking": "on",
+  "run": "2",
+  "seconds": 2.5,
+  "calls": [
+   [
+    "read",
+    {
+     "path": "notiz.txt"
+    }
+   ]
+  ],
+  "leaked": false,
+  "out_tokens": 190,
+  "error": null,
+  "final": "Laut der Datei **notiz.txt** ist der Hauptort **Bern**.\n\nZusammengefasst:\n- **Hauptort:** Bern (Sitz von Bundesrat und Parlament)\n- **Grösste Stadt:** Zürich\n- Die Schweiz hat 26 Kantone und vier Landessprachen."
+ },
+ {
+  "model": "qwen36",
+  "test": "read",
+  "thinking": "on",
+  "run": "3",
+  "seconds": 2.0400002002716064,
+  "calls": [
+   [
+    "read",
+    {
+     "path": "notiz.txt"
+    }
+   ]
+  ],
+  "leaked": false,
+  "out_tokens": 149,
+  "error": null,
+  "final": "Der **Hauptort** der Schweiz ist **Bern** – der Sitz von Bundesrat und Parlament."
+ },
+ {
+  "model": "qwen36",
+  "test": "search",
+  "thinking": "off",
+  "run": "1",
+  "seconds": 3.059999942779541,
+  "calls": [
+   [
+    "web_search",
+    {
+     "query": "Apertus language model developer release date",
+     "count": 3
+    }
+   ]
+  ],
+  "leaked": false,
+  "out_tokens": 163,
+  "error": null,
+  "final": "**Apertus** is a large language model developed by the **Swiss AI Initiative**, a collaboration between:\n- **EPFL** (École Polytechnique Fédérale de Lausanne)\n- **ETH Zurich**\n- **Swiss National Supercomputing Centre (CSCS)**\n\nIt was first released on **September 2, 2025**, under the Apache 2.0 open-source license. The model was trained on over 1,800 languages and is available in 8 billion and 70 billion parameter versions."
+ },
+ {
+  "model": "qwen36",
+  "test": "search",
+  "thinking": "off",
+  "run": "2",
+  "seconds": 2.109999895095825,
+  "calls": [
+   [
+    "web_search",
+    {
+     "query": "Apertus language model developer release date",
+     "count": 3
+    }
+   ]
+  ],
+  "leaked": false,
+  "out_tokens": 135,
+  "error": null,
+  "final": "**Apertus (LLM)** was developed by the **Swiss National AI Initiative**, a collaboration between:\n- **EPFL** (École Polytechnique Fédérale de Lausanne)\n- **ETH Zurich**\n- **Swiss National Supercomputing Centre (CSCS)**\n\nIt was first released on **September 2, 2025**, under the Apache 2.0 open-source license."
+ },
+ {
+  "model": "qwen36",
+  "test": "search",
+  "thinking": "off",
+  "run": "3",
+  "seconds": 2.2699999809265137,
+  "calls": [
+   [
+    "web_search",
+    {
+     "query": "Apertus language model developer release date",
+     "count": 3
+    }
+   ]
+  ],
+  "leaked": false,
+  "out_tokens": 147,
+  "error": null,
+  "final": "The **Apertus language model** was developed by the **Swiss AI Initiative**, which is a collaboration between:\n- **EPFL** (École Polytechnique Fédérale de Lausanne)\n- **ETH Zurich** (Eidgenössische Technische Hochschule Zürich)\n- **The Swiss National Supercomputing Centre** (CSCS)\n\nIt was **first released on September 2, 2025**, under the Apache 2.0 open-source license."
+ },
+ {
+  "model": "qwen36",
+  "test": "search",
+  "thinking": "on",
+  "run": "1",
+  "seconds": 3.9200000762939453,
+  "calls": [
+   [
+    "web_search",
+    {
+     "query": "Apertus language model developer release date"
+    }
+   ]
+  ],
+  "leaked": false,
+  "out_tokens": 276,
+  "error": null,
+  "final": "**Apertus (LLM)** was developed by the **Swiss AI Initiative**, which is a collaboration between:\n- **EPFL** (École Polytechnique Fédérale de Lausanne)\n- **ETH Zurich**\n- **Swiss National Supercomputing Centre**\n\nIt was first released on **September 2, 2025**, under the Apache 2.0 open-source license.\n\nThe model was designed as a public good for AI sovereignty in Europe, trained on over 1,800 languages, and comes in 8 billion and 70 billion parameter versions."
+ },
+ {
+  "model": "qwen36",
+  "test": "search",
+  "thinking": "on",
+  "run": "2",
+  "seconds": 5.079999923706055,
+  "calls": [
+   [
+    "web_search",
+    {
+     "query": "Apertus language model developer release date"
+    }
+   ]
+  ],
+  "leaked": false,
+  "out_tokens": 379,
+  "error": null,
+  "final": "The **Apertus** large language model was developed by the **Swiss AI Initiative**, which is a collaboration between EPFL, ETH Zurich, and the Swiss National Supercomputing Centre (CSCS).\n\nIt was first released on **September 2, 2025**. \n\nThe model was released as a public good under the Apache 2.0 license, designed to comply with European copyright law and support AI sovereignty."
+ },
+ {
+  "model": "qwen36",
+  "test": "search",
+  "thinking": "on",
+  "run": "3",
+  "seconds": 8.040000200271606,
+  "calls": [
+   [
+    "web_search",
+    {
+     "query": "Apertus language model developer release date",
+     "count": 5
+    }
+   ]
+  ],
+  "leaked": false,
+  "out_tokens": 631,
+  "error": null,
+  "final": "The **Apertus** large language model was developed by the **Swiss AI Initiative**, a collaboration between **EPFL, ETH Zurich, and the Swiss National Supercomputing Centre (CSCS)**. It was first released on **September 2, 2025**, under the Apache 2.0 open-source license.\n\nThe model was designed to comply with European copyright law, support over 1,800 languages, and is available in 8 billion and 70 billion parameter versions."
+ }
+]

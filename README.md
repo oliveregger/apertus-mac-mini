@@ -32,6 +32,8 @@ Details and alternatives: [docs/01-model-selection.md](docs/01-model-selection.m
 | 4 | Serve an API, start at login, tool calling, Pi in herdr | [03-serving-and-herdr](docs/03-serving-and-herdr.md) | done, reboot test open |
 | 4b | Demo video: chat and web search tool call in Pi | [07-demo](docs/07-demo.md) | done |
 | 4c | Pelican on a bicycle SVG test by thinking level, vs Qwen 8B to 35B, with memory | [08-pelican](docs/08-pelican.md) | done |
+| 4d | Qwen3.6 35B-A3B in Pi, same tool tests as Apertus | [09-pi-qwen](docs/09-pi-qwen.md) | done |
+| 4e | Tutorial and video: coding with Pi and Qwen3.6 in herdr | [10-tutorial-pi-qwen](docs/10-tutorial-pi-qwen.md) | done |
 | 5 | Measure tokens/s and memory, record results | [04-benchmarks](docs/04-benchmarks.md) | first numbers only |
 | 6 | Optional: GGUF route with llama.cpp or Ollama | [05-gguf-llama-cpp-ollama](docs/05-gguf-llama-cpp-ollama.md) | planned |
 | 7 | Optional: Apertus 1.5 70B, self-quantized to 4-bit | [06-apertus-70b](docs/06-apertus-70b.md) | planned |
@@ -40,6 +42,7 @@ Details and alternatives: [docs/01-model-selection.md](docs/01-model-selection.m
 
 - mlx-vlm 0.8.0 samples from a fixed default seed, so identical requests give identical answers at any temperature. Pass `seed` to vary them. Details in [08-pelican](docs/08-pelican.md#fixed-seed-in-mlx-vlm).
 - mlx-vlm 0.8.0 loses a closing brace in tool-call JSON, which breaks tool calls. A local parser patch works around it; the root cause is not found. Details in [03-serving-and-herdr](docs/03-serving-and-herdr.md#33-tool-calling).
+- In Pi, Apertus does not reason when tools are enabled, even with thinking on: its template only acts on `enable_thinking: false`. Details in [09-pi-qwen](docs/09-pi-qwen.md#apertus-does-not-think-when-tools-are-present).
 - The `web_search` tool searches Wikipedia only unless a Brave Search API key is set.
 - Image and audio requests to the server fail with a threading error unless the processor patch is applied. Details in [03-serving-and-herdr](docs/03-serving-and-herdr.md#34-image-and-audio-over-the-api).
 - The `apertus1p5` architecture code and both patches have to be copied into mlx-vlm again after every mlx-vlm upgrade. [`apply-patches.sh`](apply-patches.sh) does all three copies and restarts the server.
