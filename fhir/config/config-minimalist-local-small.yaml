@@ -1,0 +1,30 @@
+# yaml-language-server: $schema=https://promptfoo.dev/config-schema.json
+description: 'Structured FHIR Data Extraction'
+
+providers:
+  - file://./providers-local.yaml
+
+prompts:
+  - label: 'Minimalist'
+    raw: |
+      Extract the answer to the question from the FHIR resource.
+
+      <fhir-resource>
+      {{resource}}
+      </fhir-resource>
+
+      <question>
+      {{question}}
+      </question>
+
+defaultTest:
+  options:
+    provider: openai:chat:gpt-4.1   # grader for the factuality checks, as on the leaderboard
+    transform: output.trim()
+
+tests:
+  - file://tests/basic-demographics.yaml
+  - file://tests/conditions.yaml
+  - file://tests/observations.yaml
+  - file://tests/explanations-of-benefit.yaml
+  - file://tests/medication-requests.yaml

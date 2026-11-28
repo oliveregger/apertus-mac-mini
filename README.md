@@ -34,6 +34,7 @@ Details and alternatives: [docs/01-model-selection.md](docs/01-model-selection.m
 | 4c | Pelican on a bicycle SVG test by thinking level, vs Qwen 8B to 35B, with memory | [08-pelican](docs/08-pelican.md) | done |
 | 4d | Qwen3.6 35B-A3B in Pi, same tool tests as Apertus | [09-pi-qwen](docs/09-pi-qwen.md) | done |
 | 4e | Tutorial and video: coding with Pi and Qwen3.6 in herdr | [10-tutorial-pi-qwen](docs/10-tutorial-pi-qwen.md) | done |
+| 4f | Flexpa LLM FHIR eval (extraction): Apertus vs Qwen3.6 | [11-fhir-eval](docs/11-fhir-eval.md) | done |
 | 5 | Measure tokens/s and memory, record results | [04-benchmarks](docs/04-benchmarks.md) | first numbers only |
 | 6 | Optional: GGUF route with llama.cpp or Ollama | [05-gguf-llama-cpp-ollama](docs/05-gguf-llama-cpp-ollama.md) | planned |
 | 7 | Optional: Apertus 1.5 70B, self-quantized to 4-bit | [06-apertus-70b](docs/06-apertus-70b.md) | planned |
